@@ -204,16 +204,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
               Mercato Invernale • Live
             </span>
-            <button onclick="openVideoModal('frosinone-lazio')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button onclick="openVideoModal('genoa-udinese')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
             </button>
           </div>
           <div class="relative z-10">
             <h2 onclick="openArticleModal(0)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Calciomercato LIVE: Abraham ufficiale al Frosinone, Roma su Hermoso e esterni, Napoli tra Rrahmani e De Bruyne
+              Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Terza giornata di trattative invernali: colpo quinquennale per i giallazzurri, contatti aperti su più fronti.
+              Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.
             </p>
           </div>
         </div>
@@ -227,8 +227,8 @@
             <button onclick="openArticleModal(0)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button onclick="openVideoModal('atalanta-napoli')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Atalanta-Napoli
+            <button onclick="openVideoModal('genoa-udinese')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Genoa-Udinese
             </button>
           </div>
         </div>
@@ -464,67 +464,82 @@
     ];
 
     const MERCATO_BOARD = [
-      { player: 'Paulos Abraham', club: 'Frosinone', tag: 'Ufficiale', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Acquisto a titolo definitivo dall\'Hammarby, contratto di 5 anni' },
-      { player: 'Mario Hermoso', club: 'Roma', tag: 'Rinnovo', badgeClass: 'bg-purple-100 text-purple-800', detail: 'Atteso il prolungamento con i giallorossi' },
-      { player: 'Garnacho, Gittens & Lang', club: 'Roma', tag: 'Esterni', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Profili monitorati per la fascia sinistra; Dovbyk verso opzioni estere' },
-      { player: 'Amir Rrahmani', club: 'Napoli', tag: 'Trattativa', badgeClass: 'bg-violet-100 text-violet-800', detail: 'Nuovi contatti con il Besiktas (richiesta 5M €, offerta 3M €)' },
-      { player: 'Kevin De Bruyne', club: 'Napoli', tag: 'Incastri', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Distanza minima con il PSV (4M € richiesti contro 3+2M €)' },
-      { player: 'Lorenzo Lucca', club: 'Genoa', tag: 'Visite mediche', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Arrivato a Genova; video di Gianluca Di Marzio' },
-      { player: 'Lloyd Kelly', club: 'Juventus', tag: 'Radar Estero', badgeClass: 'bg-indigo-100 text-indigo-800', detail: 'Tre club di Premier League sul difensore (clausola ~40M €)' },
-      { player: 'Massolin & Kevin Carlos', club: 'Cagliari', tag: 'Movimenti', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Massolin resta in rossoblù; contatti col Nizza per Kevin Carlos, rientra Gallea' },
-      { player: 'Finestra Invernale', club: 'Lega Serie A', tag: 'Date', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Aperta dal 28 dicembre 2026, chiusura 1° febbraio 2027 ore 20:00' }
+      { player: 'Diógenes Vinícius', club: 'Santos', tag: 'Tragedia', badgeClass: 'bg-slate-800 text-white', detail: 'Ritrovato senza vita il portiere 25enne dopo il naufragio ad Armação dos Búzios; 4 vittime' },
+      { player: 'Lorenzo Lucca', club: 'Genoa', tag: 'Visite', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Iniziate le visite a Pegli: prestito con riscatto a 30M € e controriscatto Napoli a 31,5M €' },
+      { player: 'André', club: 'Napoli', tag: 'Visite', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Arrivato in Italia per le visite mediche; Kevin De Bruyne vuole solo il PSV' },
+      { player: 'Vitinha', club: 'Parma', tag: 'Sorpasso', badgeClass: 'bg-violet-100 text-violet-800', detail: 'Con Lucca al Genoa, il Parma si inserisce e supera il Cagliari' },
+      { player: 'Josip Sutalo', club: 'Lazio', tag: 'Riscatto', badgeClass: 'bg-blue-100 text-blue-800', detail: 'La Lazio prepara il riscatto anticipato dall\'Ajax a 7,5M €; offerti 40M € per Isaksen (respinti)' },
+      { player: 'Federico Chiesa', club: 'Roma', tag: 'Rumors', badgeClass: 'bg-indigo-100 text-indigo-800', detail: 'Proposto ai giallorossi; resta un\'idea per fine mercato se non si chiude il titolare' },
+      { player: 'Lloyd Kelly', club: 'Juventus', tag: 'Premier', badgeClass: 'bg-purple-100 text-purple-800', detail: 'Seguito da Manchester United, Crystal Palace e Sunderland (clausola ~40M €)' },
+      { player: 'Zhegrova & Okoli', club: 'Serie A', tag: 'Incastri', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Zhegrova seguito dalla Lazio ma la Juve preferisce l\'estero; Okoli tra Cagliari, Genoa e Parma' }
     ];
 
     const ARTICLES = [
       {
         id: 0,
         category: 'Calciomercato',
-        team: 'Frosinone',
-        time: '13:30',
-        title: 'Calciomercato LIVE: Abraham ufficiale al Frosinone, Roma su Hermoso e esterni, Napoli tra Rrahmani e De Bruyne',
-        summary: 'Terza giornata di trattative invernali: colpo quinquennale per i giallazzurri, contatti aperti su più fronti.',
-        videoId: 'atalanta-napoli',
+        team: 'Genoa',
+        time: '14:10',
+        title: 'Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma',
+        summary: 'Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.',
+        videoId: 'genoa-udinese',
         body: [
-          'Il Frosinone ha ufficializzato l\'arrivo a titolo definitivo di Paulos Abraham dall\'Hammarby con contratto quinquennale.',
-          'Restano caldi i dossier su Roma (atteso il rinnovo di Hermoso, piste Garnacho, Gittens e Noa Lang), Napoli (trattative con Besiktas per Rrahmani e PSV per De Bruyne), Juventus (Kelly nel mirino della Premier) e Cagliari (Massolin confermato, lavoro su Kevin Carlos e rientro di Gallea).'
+          'Lorenzo Lucca è a Pegli per le visite mediche con il Genoa: prestito fino a giugno con diritto di riscatto a 30 milioni di euro e controriscatto in favore del Napoli a 31,5 milioni.',
+          'In casa Napoli è arrivato in Italia André per le visite mediche, mentre Kevin De Bruyne vuole solo il PSV Eindhoven. Intanto con Lucca al Genoa si sblocca Vitinha: il Parma si è inserito superando il Cagliari.',
+          'La Lazio valuta il riscatto anticipato di Josip Sutalo dall\'Ajax (7,5 milioni) e ha respinto un\'offerta dall\'Inghilterra da circa 40 milioni per Gustav Isaksen; Federico Chiesa è stato proposto alla Roma come possibile occasione di fine mercato.'
         ]
       },
       {
         id: 1,
-        category: 'Serie A',
-        team: 'Lazio',
-        time: '11:30',
-        title: '16ª giornata archiviata: Lazio a 42 punti, Inter a 37 e Milan a 35',
-        summary: 'Turno da 38 gol complessivi con Atalanta-Napoli 2-2 a chiudere il quadro.',
-        videoId: 'atalanta-napoli',
+        category: 'Approfondimenti',
+        team: 'Santos',
+        time: '13:45',
+        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
+        summary: 'Il 25enne era in vacanza ad Armação dos Búzios: nell\'incidente in mare morti anche il figlio di 11 mesi, la madre e la tata.',
+        videoId: null,
         body: [
-          'Dopo la 16ª giornata la Lazio guida a 42 punti davanti a Inter (37), Milan (35), Roma e Como (33).',
-          'Nel posticipo di Bergamo Atalanta e Napoli hanno pareggiato 2-2.'
+          'Il calcio brasiliano è sotto shock per la conferma del ritrovamento senza vita di Diógenes Vinícius da Silva, portiere titolare del Santos di 25 anni, rimasto coinvolto in un grave incidente in mare ad Armação dos Búzios (stato di Rio de Janeiro).',
+          'Nell\'incidente hanno perso la vita anche il figlio Miguel Vinícius (11 mesi), la madre del portiere e la babysitter. La moglie Maria Clara Coutinho è sopravvissuta con lievi ferite ed è sotto shock.',
+          'Il conducente di uno dei motoscafi è stato arrestato in flagranza di reato; restano aperte due indagini (penale e nautica) per chiarire la dinamica, le condizioni di sicurezza e un eventuale sovraccarico.'
         ]
       },
       {
         id: 2,
-        category: 'Approfondimenti',
-        team: 'Cagliari',
-        time: '09:50',
-        title: '17ª giornata al via il 2 gennaio: si parte con Cagliari-Genoa, domenica Bologna-Juventus',
-        summary: 'Cinque gare sabato 2 gennaio e cinque domenica 3 gennaio su DAZN (con finestre anche su Sky Sport).',
-        videoId: 'torino-cagliari',
+        category: 'Calciomercato',
+        team: 'Juventus',
+        time: '12:50',
+        title: 'Juventus: tre club di Premier League su Kelly, Zhegrova nel mirino della Lazio',
+        summary: 'Manchester United, Crystal Palace e Sunderland seguono il difensore bianconero; su Zhegrova la Juve preferisce l\'estero.',
+        videoId: 'roma-juventus',
         body: [
-          'La Serie A riprende sabato 2 gennaio alle 12:30 con Cagliari-Genoa e prosegue fino a Monza-Milan alle 20:45.',
-          'Domenica 3 gennaio chiusura alle 20:45 con Bologna-Juventus.'
+          'In casa Juventus riflettori su Lloyd Kelly, seguito da Manchester United, Crystal Palace e Sunderland (clausola intorno ai 40 milioni di euro, ma non imprescindibile).',
+          'Per Edon Zhegrova resta viva l\'attenzione della Lazio di Gattuso, anche se la dirigenza bianconera preferirebbe una cessione all\'estero.'
         ]
       },
       {
         id: 3,
         category: 'Calciomercato',
-        team: 'Genoa',
-        time: '12:42',
-        title: 'Lorenzo Lucca è arrivato a Genova per le visite mediche',
-        summary: 'Il video di Gianluca Di Marzio mostra l’arrivo dell’attaccante a Genova.',
-        externalUrl: 'https://www.facebook.com/GianlucaDiMarzio/videos/lorenzo-lucca-%C3%A8-arrivato-a-genova-per-svolgere-le-visite-mediche-e-diventare-un/1219391700422802/',
+        team: 'Cagliari',
+        time: '11:40',
+        title: 'Cagliari: Mina, Nzola e Kevin Carlos in uscita, Okoli idea per la difesa',
+        summary: 'Mercato movimentato in Sardegna tra cessioni e possibili innesti dietro.',
+        videoId: 'torino-cagliari',
         body: [
-          'Lorenzo Lucca è arrivato a Genova per svolgere le visite mediche. Guarda il video pubblicato da Gianluca Di Marzio.'
+          'Yerry Mina e M\'Bala Nzola sono fuori dal progetto tecnico del Cagliari, mentre proseguono i contatti con il Nizza per trovare una soluzione a Kevin Carlos.',
+          'Per la difesa si monitora Caleb Okoli (Leicester), seguito anche da Genoa, Parma e Panathinaikos.'
+        ]
+      },
+      {
+        id: 4,
+        category: 'Serie A',
+        team: 'Lazio',
+        time: '10:30',
+        title: 'Verso la 17ª giornata: si riparte sabato 2 gennaio con Cagliari-Genoa, domenica Bologna-Juventus',
+        summary: 'Programma completo delle 10 partite del turno in arrivo dopo la sosta.',
+        videoId: 'frosinone-lazio',
+        body: [
+          'La Serie A torna in campo sabato 2 gennaio alle 12:30 con Cagliari-Genoa, seguita da Torino-Venezia, Fiorentina-Lazio, Roma-Frosinone e Monza-Milan.',
+          'Domenica 3 gennaio chiusura con Inter-Sassuolo, Como-Lecce, Udinese-Atalanta, Parma-Napoli e Bologna-Juventus.'
         ]
       }
     ];
