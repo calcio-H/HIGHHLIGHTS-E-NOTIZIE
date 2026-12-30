@@ -236,20 +236,6 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Sidebar -->
       <aside class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Box Video 16ª Giornata -->
-        <div class="bg-[#0C1438] text-white rounded-2xl p-4 shadow-md border border-violet-500/30">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-fuchsia-300">
-              Centro Video 16ª Giornata
-            </h3>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-600/40 border border-blue-400/30">10/10 Match</span>
-          </div>
-          <p class="text-xs text-blue-100/80 mb-3">
-            Seleziona una partita della 16ª giornata per aprire subito gli highlights ufficiali.
-          </p>
-          <div id="sidebar-video-list" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
-        </div>
-
         <!-- Classifica -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div class="brand-gradient-soft px-4 py-3 text-white flex items-center justify-between">
@@ -553,19 +539,6 @@
       `).join('');
     }
 
-    function renderSidebarVideos() {
-      const el = document.getElementById('sidebar-video-list');
-      el.innerHTML = MATCHES.map(m => `
-        <button onclick="openVideoModal('${m.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-left transition">
-          <div>
-            <p class="text-xs font-semibold text-white">${m.home} - ${m.away} <span class="text-fuchsia-300 font-bold ml-1">${m.score}</span></p>
-            <p class="text-[10px] text-blue-200/75">${m.channel} • Highlights</p>
-          </div>
-          <span class="w-7 h-7 rounded-full btn-video-gradient flex items-center justify-center text-[11px] font-bold shrink-0">▶</span>
-        </button>
-      `).join('');
-    }
-
     function renderFlash() {
       const el = document.getElementById('flash-list');
       el.innerHTML = ARTICLES.map(a => `
@@ -706,7 +679,6 @@
 
     renderTeamBar();
     renderResultsTicker();
-    renderSidebarVideos();
     renderFlash();
     renderStandings();
     renderFullRound17();
