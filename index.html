@@ -436,6 +436,9 @@
           <button id="am-video-btn" class="px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
             ▶ Guarda gli highlights collegati
           </button>
+          <a id="am-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
+            ▶ Guarda il video su Facebook ↗
+          </a>
         </div>
       </div>
     </div>
@@ -466,6 +469,7 @@
       { player: 'Garnacho, Gittens & Lang', club: 'Roma', tag: 'Esterni', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Profili monitorati per la fascia sinistra; Dovbyk verso opzioni estere' },
       { player: 'Amir Rrahmani', club: 'Napoli', tag: 'Trattativa', badgeClass: 'bg-violet-100 text-violet-800', detail: 'Nuovi contatti con il Besiktas (richiesta 5M €, offerta 3M €)' },
       { player: 'Kevin De Bruyne', club: 'Napoli', tag: 'Incastri', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Distanza minima con il PSV (4M € richiesti contro 3+2M €)' },
+      { player: 'Lorenzo Lucca', club: 'Genoa', tag: 'Visite mediche', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Arrivato a Genova; video di Gianluca Di Marzio' },
       { player: 'Lloyd Kelly', club: 'Juventus', tag: 'Radar Estero', badgeClass: 'bg-indigo-100 text-indigo-800', detail: 'Tre club di Premier League sul difensore (clausola ~40M €)' },
       { player: 'Massolin & Kevin Carlos', club: 'Cagliari', tag: 'Movimenti', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Massolin resta in rossoblù; contatti col Nizza per Kevin Carlos, rientra Gallea' },
       { player: 'Finestra Invernale', club: 'Lega Serie A', tag: 'Date', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Aperta dal 28 dicembre 2026, chiusura 1° febbraio 2027 ore 20:00' }
@@ -509,6 +513,18 @@
         body: [
           'La Serie A riprende sabato 2 gennaio alle 12:30 con Cagliari-Genoa e prosegue fino a Monza-Milan alle 20:45.',
           'Domenica 3 gennaio chiusura alle 20:45 con Bologna-Juventus.'
+        ]
+      },
+      {
+        id: 3,
+        category: 'Calciomercato',
+        team: 'Genoa',
+        time: '12:42',
+        title: 'Lorenzo Lucca è arrivato a Genova per le visite mediche',
+        summary: 'Il video di Gianluca Di Marzio mostra l’arrivo dell’attaccante a Genova.',
+        externalUrl: 'https://www.facebook.com/GianlucaDiMarzio/videos/lorenzo-lucca-%C3%A8-arrivato-a-genova-per-svolgere-le-visite-mediche-e-diventare-un/1219391700422802/',
+        body: [
+          'Lorenzo Lucca è arrivato a Genova per svolgere le visite mediche. Guarda il video pubblicato da Gianluca Di Marzio.'
         ]
       }
     ];
@@ -687,7 +703,11 @@
             <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">${a.summary}</p>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <button onclick="openArticleModal(${a.id})" class="text-xs font-bold text-royal hover:text-fuchsia-600 transition">Leggi →</button>
-              ${a.videoId ? `<button onclick="openVideoModal('${a.videoId}')" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">▶ Video</button>` : ''}
+              ${a.externalUrl
+                ? `<a href="${a.externalUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">▶ Video Facebook ↗</a>`
+                : a.videoId
+                  ? `<button onclick="openVideoModal('${a.videoId}')" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">▶ Video</button>`
+                  : ''}
             </div>
           </div>
         </article>
@@ -792,12 +812,21 @@
       document.getElementById('am-body').innerHTML = a.body.map(p => `<p>${p}</p>`).join('');
 
       const cta = document.getElementById('am-video-cta');
+      const videoButton = document.getElementById('am-video-btn');
+      const externalLink = document.getElementById('am-external-link');
       if (a.videoId) {
         cta.classList.remove('hidden');
-        document.getElementById('am-video-btn').onclick = () => {
+        videoButton.classList.remove('hidden');
+        externalLink.classList.add('hidden');
+        videoButton.onclick = () => {
           closeArticleModal();
           openVideoModal(a.videoId);
         };
+      } else if (a.externalUrl) {
+        cta.classList.remove('hidden');
+        videoButton.classList.add('hidden');
+        externalLink.href = a.externalUrl;
+        externalLink.classList.remove('hidden');
       } else {
         cta.classList.add('hidden');
       }
