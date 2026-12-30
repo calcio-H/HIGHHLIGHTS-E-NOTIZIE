@@ -123,18 +123,6 @@
 
         <!-- Ricerca + Link Social -->
         <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="relative w-full sm:w-64">
-            <input
-              id="search-input"
-              type="text"
-              placeholder="Cerca giocatore, squadra o video..."
-              class="w-full pl-9 pr-4 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder-blue-100/75 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:bg-white/20 transition"
-            />
-            <svg class="w-4 h-4 text-blue-100 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-            </svg>
-          </div>
-
           <div class="flex items-center gap-2">
             <a
               href="https://whatsapp.com/channel/0029Vb8sFHNId7nIoVzIfw0E"
@@ -246,22 +234,8 @@
 
     <!-- Sezione Centrale + Sidebar -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Griglia Notizie & Calciomercato -->
-      <section class="lg:col-span-8">
-        <div class="flex flex-wrap items-center justify-end gap-3 mb-4">
-          <div id="filter-pills" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div id="active-filter-banner" class="hidden mb-4 px-4 py-2 rounded-xl bg-violet-100 border border-violet-200 text-violet-900 text-xs font-semibold flex items-center justify-between">
-          <span id="active-filter-text"></span>
-          <button onclick="resetFilters()" class="underline hover:text-fuchsia-600">Mostra tutto</button>
-        </div>
-
-        <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-      </section>
-
       <!-- Sidebar -->
-      <aside class="lg:col-span-4 space-y-6">
+      <aside class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Box Video 16ª Giornata -->
         <div class="bg-[#0C1438] text-white rounded-2xl p-4 shadow-md border border-violet-500/30">
           <div class="flex items-center justify-between mb-3">
@@ -547,7 +521,6 @@
 
     let activeCategory = 'Tutte';
     let activeTeam = null;
-    let searchQuery = '';
 
     document.getElementById('logo-upload').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -626,64 +599,6 @@
       `).join('');
     }
 
-    function renderFilterPills() {
-      const cats = ['Tutte', 'Calciomercato', 'Serie A', 'Highlights', 'Approfondimenti'];
-      document.getElementById('filter-pills').innerHTML = cats.map(c => `
-        <button onclick="setCategory('${c}')" class="px-3 py-1 rounded-full text-xs font-semibold transition ${
-          activeCategory === c
-            ? 'btn-video-gradient text-white shadow'
-            : 'bg-white text-slate-600 border border-slate-200 hover:border-violet-400 hover:text-violet-700'
-        }">${c}</button>
-      `).join('');
-    }
-
-    function renderNewsGrid() {
-      const grid = document.getElementById('news-grid');
-      const filtered = ARTICLES.filter(a => {
-        const matchCat = activeCategory === 'Tutte' || a.category === activeCategory;
-        const matchTeam = !activeTeam || a.team.toLowerCase() === activeTeam.toLowerCase() || a.title.toLowerCase().includes(activeTeam.toLowerCase());
-        const q = searchQuery.trim().toLowerCase();
-        const matchSearch = !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.team.toLowerCase().includes(q) || a.body.join(' ').toLowerCase().includes(q);
-        return matchCat && matchTeam && matchSearch;
-      });
-
-      const banner = document.getElementById('active-filter-banner');
-      if (activeTeam || searchQuery.trim()) {
-        banner.classList.remove('hidden');
-        document.getElementById('active-filter-text').textContent =
-          `Filtro attivo: ${activeTeam ? 'Squadra ' + activeTeam : ''}${activeTeam && searchQuery ? ' • ' : ''}${searchQuery ? 'Ricerca "' + searchQuery + '"' : ''} (${filtered.length} risultati)`;
-      } else {
-        banner.classList.add('hidden');
-      }
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">Nessuna notizia trovata per questo filtro.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(a => `
-        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
-          <div class="h-1.5 brand-gradient-soft"></div>
-          <div class="p-4 flex-1 flex flex-col">
-            <div class="flex items-center justify-between text-[11px] mb-2">
-              <span class="font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-royal border border-indigo-100">${a.category}</span>
-              <span class="text-slate-400 font-medium">${a.time}</span>
-            </div>
-            <h3 onclick="openArticleModal(${a.id})" class="cursor-pointer font-display font-bold text-base text-royalDeep leading-snug hover:text-violet-700 transition">${a.title}</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">${a.summary}</p>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button onclick="openArticleModal(${a.id})" class="text-xs font-bold text-royal hover:text-fuchsia-600 transition">Leggi →</button>
-              ${a.externalUrl
-                ? `<a href="${a.externalUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">▶ Video Facebook ↗</a>`
-                : a.videoId
-                  ? `<button onclick="openVideoModal('${a.videoId}')" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">▶ Video</button>`
-                  : ''}
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
     function renderStandings() {
       document.getElementById('standings-body').innerHTML = STANDINGS_16.map(r => `
         <tr class="hover:bg-indigo-50/60 transition">
@@ -726,22 +641,17 @@
           ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
           : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
       });
-      renderFilterPills();
-      renderNewsGrid();
     }
 
     function setTeam(team) {
       activeTeam = activeTeam === team ? null : team;
       renderTeamBar();
-      renderNewsGrid();
     }
 
     function resetFilters(e) {
       if (e) e.preventDefault();
       activeCategory = 'Tutte';
       activeTeam = null;
-      searchQuery = '';
-      document.getElementById('search-input').value = '';
       renderTeamBar();
       setCategory('Tutte');
     }
@@ -812,11 +722,6 @@
       modal.classList.remove('flex');
     }
 
-    document.getElementById('search-input').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderNewsGrid();
-    });
-
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeVideoModal();
@@ -828,8 +733,6 @@
     renderResultsTicker();
     renderSidebarVideos();
     renderFlash();
-    renderFilterPills();
-    renderNewsGrid();
     renderStandings();
     renderNextRound();
     renderFullRound17();
