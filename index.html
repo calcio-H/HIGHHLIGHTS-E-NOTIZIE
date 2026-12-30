@@ -170,16 +170,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
               Mercato Invernale • Live
             </span>
-            <button onclick="openVideoModal('frosinone-lazio')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button onclick="openVideoModal('genoa-udinese')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
             </button>
           </div>
           <div class="relative z-10">
             <h2 onclick="openArticleModal(0)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Calciomercato invernale 2027: Abraham ufficiale al Frosinone, André verso il Napoli
+              Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Finestra aperta fino al 1° febbraio alle 20:00: primi colpi definiti e dossier caldi.
+              Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.
             </p>
           </div>
         </div>
@@ -193,8 +193,8 @@
             <button onclick="openArticleModal(0)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button onclick="openVideoModal('frosinone-lazio')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Frosinone-Lazio
+            <button onclick="openVideoModal('genoa-udinese')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Genoa-Udinese
             </button>
           </div>
         </div>
@@ -208,18 +208,6 @@
         </div>
         <div id="flash-list" class="divide-y divide-slate-100 flex-1 overflow-y-auto max-h-[370px]"></div>
       </aside>
-    </section>
-
-    <!-- Tabellone mercato -->
-    <section class="mb-8 bg-white rounded-2xl border border-violet-200/80 shadow-sm overflow-hidden">
-      <div class="brand-gradient px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-500 text-[11px] font-extrabold uppercase tracking-wider">Mercato</span>
-          <h2 class="font-display font-extrabold text-base sm:text-lg">Tabellone Giocatori: Ufficialità e Trattative del Momento</h2>
-        </div>
-        <span class="text-[11px] text-blue-100 font-medium">Sessione invernale • 30 dic 2026</span>
-      </div>
-      <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="mercato-board"></div>
     </section>
 
     <!-- Sezione Centrale + Sidebar -->
@@ -381,62 +369,72 @@
       'Juventus','Lazio','Lecce','Milan','Monza','Napoli','Parma','Roma','Sassuolo','Torino','Udinese','Venezia'
     ];
 
-    const MERCATO_BOARD = [
-      {
-        player: 'Paulos Abraham',
-        club: 'Frosinone',
-        tag: 'Ufficiale',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        detail: 'Titolo definitivo dall\'Hammarby (~4M €, contratto quinquennale)'
-      },
-      {
-        player: 'André',
-        club: 'Napoli',
-        tag: 'Visite',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        detail: 'Arrivato in Italia per le visite mediche'
-      },
-      {
-        player: 'Kevin De Bruyne',
-        club: 'Napoli',
-        tag: 'Uscita',
-        badgeClass: 'bg-fuchsia-100 text-fuchsia-800',
-        detail: 'Priorità PSV Eindhoven secondo gli ultimi aggiornamenti'
-      },
-      {
-        player: 'Finestra Invernale',
-        club: 'Lega Serie A',
-        tag: 'Date',
-        badgeClass: 'bg-blue-100 text-blue-800',
-        detail: 'Aperta dal 28 dic 2026; chiusura 1° feb 2027 ore 20:00'
-      }
-    ];
-
     const ARTICLES = [
       {
         id: 0,
         category: 'Calciomercato',
-        team: 'Frosinone',
-        time: '30 dic',
-        title: 'Calciomercato invernale 2027: Abraham ufficiale al Frosinone, André verso il Napoli',
-        summary: 'Finestra aperta fino al 1° febbraio alle 20:00: primi colpi definiti e dossier caldi.',
-        videoId: 'frosinone-lazio',
+        team: 'Genoa',
+        time: '14:10',
+        title: 'Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma',
+        summary: 'Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.',
+        videoId: 'genoa-udinese',
         body: [
-          'Il Frosinone ha ufficializzato l\'arrivo di Paulos Abraham dall\'Hammarby con contratto di cinque anni.',
-          'Sul fronte Napoli riflettori su André in Italia per le visite mediche e sulle piste legate a Kevin De Bruyne.'
+          'Lorenzo Lucca è a Pegli per le visite mediche con il Genoa: prestito fino a giugno con diritto di riscatto a 30 milioni di euro e controriscatto in favore del Napoli a 31,5 milioni.',
+          'In casa Napoli è arrivato in Italia André per le visite mediche, mentre Kevin De Bruyne vuole solo il PSV Eindhoven. Intanto con Lucca al Genoa si sblocca Vitinha: il Parma si è inserito superando il Cagliari.',
+          'La Lazio valuta il riscatto anticipato di Josip Sutalo dall\'Ajax (7,5 milioni) e ha respinto un\'offerta dall\'Inghilterra da circa 40 milioni per Gustav Isaksen; Federico Chiesa è stato proposto alla Roma come possibile occasione di fine mercato.'
         ]
       },
       {
         id: 1,
-        category: 'Serie A',
-        team: 'Lazio',
-        time: '30 dic',
-        title: '17ª giornata al via il 2 gennaio: si parte con Cagliari-Genoa',
-        summary: 'Lazio davanti a 42 punti dopo la 16ª giornata; domenica chiusura con Bologna-Juventus.',
+        category: 'Approfondimenti',
+        team: 'Santos',
+        time: '13:45',
+        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
+        summary: 'Il 25enne era in vacanza ad Armação dos Búzios: nell\'incidente in mare morti anche il figlio di 11 mesi, la madre e la tata.',
+        videoId: null,
+        body: [
+          'Il calcio brasiliano è sotto shock per la conferma del ritrovamento senza vita di Diógenes Vinícius da Silva, portiere titolare del Santos di 25 anni, rimasto coinvolto in un grave incidente in mare ad Armação dos Búzios (stato di Rio de Janeiro).',
+          'Nell\'incidente hanno perso la vita anche il figlio Miguel Vinícius (11 mesi), la madre del portiere e la babysitter. La moglie Maria Clara Coutinho è sopravvissuta con lievi ferite ed è sotto shock.',
+          'Il conducente di uno dei motoscafi è stato arrestato in flagranza di reato; restano aperte due indagini (penale e nautica) per chiarire la dinamica, le condizioni di sicurezza e un eventuale sovraccarico.'
+        ]
+      },
+      {
+        id: 2,
+        category: 'Calciomercato',
+        team: 'Juventus',
+        time: '12:50',
+        title: 'Juventus: tre club di Premier League su Kelly, Zhegrova nel mirino della Lazio',
+        summary: 'Manchester United, Crystal Palace e Sunderland seguono il difensore bianconero; su Zhegrova la Juve preferisce l\'estero.',
+        videoId: 'roma-juventus',
+        body: [
+          'In casa Juventus riflettori su Lloyd Kelly, seguito da Manchester United, Crystal Palace e Sunderland (clausola intorno ai 40 milioni di euro, ma non imprescindibile).',
+          'Per Edon Zhegrova resta viva l\'attenzione della Lazio di Gattuso, anche se la dirigenza bianconera preferirebbe una cessione all\'estero.'
+        ]
+      },
+      {
+        id: 3,
+        category: 'Calciomercato',
+        team: 'Cagliari',
+        time: '11:40',
+        title: 'Cagliari: Mina, Nzola e Kevin Carlos in uscita, Okoli idea per la difesa',
+        summary: 'Mercato movimentato in Sardegna tra cessioni e possibili innesti dietro.',
         videoId: 'torino-cagliari',
         body: [
-          'Dopo 16 turni la Lazio guida la classifica a 42 punti davanti a Inter (37), Milan (35), Roma (33) e Como (33).',
-          'Il 17° turno scatta sabato 2 gennaio alle 12:30 con Cagliari-Genoa.'
+          'Yerry Mina e M\'Bala Nzola sono fuori dal progetto tecnico del Cagliari, mentre proseguono i contatti con il Nizza per trovare una soluzione a Kevin Carlos.',
+          'Per la difesa si monitora Caleb Okoli (Leicester), seguito anche da Genoa, Parma e Panathinaikos.'
+        ]
+      },
+      {
+        id: 4,
+        category: 'Serie A',
+        team: 'Lazio',
+        time: '10:30',
+        title: 'Verso la 17ª giornata: si riparte sabato 2 gennaio con Cagliari-Genoa, domenica Bologna-Juventus',
+        summary: 'Programma completo delle 10 partite del turno in arrivo dopo la sosta.',
+        videoId: 'frosinone-lazio',
+        body: [
+          'La Serie A torna in campo sabato 2 gennaio alle 12:30 con Cagliari-Genoa, seguita da Torino-Venezia, Fiorentina-Lazio, Roma-Frosinone e Monza-Milan.',
+          'Domenica 3 gennaio chiusura con Inter-Sassuolo, Como-Lecce, Udinese-Atalanta, Parma-Napoli e Bologna-Juventus.'
         ]
       }
     ];
@@ -476,20 +474,6 @@
             ? 'bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 text-white font-bold'
             : 'hover:bg-white/10 text-slate-300'
         }">${t}</button>
-      `).join('');
-    }
-
-    function renderMercatoBoard() {
-      const el = document.getElementById('mercato-board');
-      el.innerHTML = MERCATO_BOARD.map(item => `
-        <div class="rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-bold text-royal uppercase tracking-wide">${item.club}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.tag}</span>
-          </div>
-          <p class="font-display font-extrabold text-sm text-royalDeep">${item.player}</p>
-          <p class="text-xs text-slate-600 mt-1 leading-snug">${item.detail}</p>
-        </div>
       `).join('');
     }
 
@@ -659,7 +643,6 @@
     });
 
     renderTeamBar();
-    renderMercatoBoard();
     renderResultsTicker();
     renderFlash();
     renderStandings();
