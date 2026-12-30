@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlights e Notizie — Serie A, Risultati Video e Calciomercato</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            royalDeep: '#0B1336',
+            royal: '#1D4ED8',
+            royalBright: '#2563EB',
+            violetNeon: '#7C3AED',
+            fuchsiaNeon: '#D946EF',
+            fuchsiaHot: '#EC4899',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F3F5FC;
+      color: #0F172A;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, #0D1B4C 0%, #1D4ED8 38%, #7C3AED 74%, #D946EF 100%);
+    }
+    .brand-gradient-soft {
+      background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 35%, #8B5CF6 70%, #EC4899 100%);
+    }
+    .text-brand-gradient {
+      background: linear-gradient(90deg, #60A5FA 0%, #C084FC 50%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-video-gradient {
+      background: linear-gradient(135deg, #1D4ED8 0%, #7C3AED 55%, #EC4899 100%);
+    }
+    .btn-video-gradient:hover {
+      background: linear-gradient(135deg, #2563EB 0%, #9333EA 55%, #F472B6 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-glow:hover {
+      box-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(29, 78, 216, 0.16);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Barra Squadre Serie A -->
+  <div class="bg-[#080E2A] border-b border-white/10 text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <span class="shrink-0 font-display font-bold uppercase tracking-wider text-[11px] px-2 py-0.5 rounded bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 text-white">
+        Serie A
+      </span>
+      <div id="team-bar" class="flex items-center gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Header Principale -->
+  <header class="brand-gradient text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <!-- Logo in alto a sinistra + Titolo -->
+        <div class="flex items-center gap-3.5">
+          <div class="relative group">
+            <label for="logo-upload" title="Clicca per caricare/cambiare il tuo logo"
+              class="cursor-pointer block w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-[2px] bg-gradient-to-br from-cyan-400 via-violet-400 to-fuchsia-500 shadow-lg shadow-fuchsia-900/40 transition-transform group-hover:scale-105">
+              <div class="w-full h-full rounded-[14px] bg-white overflow-hidden flex items-center justify-center relative">
+                <img
+                  id="site-logo-img"
+                  src="1000031594 (1).png"
+                  alt="Logo Highlights e Notizie"
+                  class="w-full h-full object-contain p-0.5"
+                  onerror="this.style.display='none'; document.getElementById('logo-fallback-svg').classList.remove('hidden');"
+                />
+                <svg id="logo-fallback-svg" class="hidden w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="lgNeon" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#1D4ED8"/>
+                      <stop offset="0.55" stop-color="#7C3AED"/>
+                      <stop offset="1" stop-color="#EC4899"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 52C16 32 24 18 48 10" stroke="url(#lgNeon)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M20 54C26 38 35 26 54 20" stroke="#0B1336" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M10 38C22 28 34 26 52 34" stroke="url(#lgNeon)" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="46" cy="14" r="4" fill="#EC4899"/>
+                </svg>
+                <span class="absolute inset-0 bg-[#0B1336]/70 text-[9px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center leading-tight px-1">
+                  Cambia logo
+                </span>
+              </div>
+            </label>
+            <input id="logo-upload" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div>
+            <a href="#" onclick="resetFilters(event)" class="block">
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none text-white drop-shadow">
+                Highlights <span class="text-brand-gradient">e Notizie</span>
+              </h1>
+            </a>
+            <p class="text-[11px] sm:text-xs text-blue-100/90 mt-1 font-medium tracking-wide">
+              Mercoledì 30 dicembre 2026 • Calciomercato Invernale, Serie A e Video Ufficiali
+            </p>
+          </div>
+        </div>
+
+        <!-- Ricerca + Link Social -->
+        <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative w-full sm:w-64">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Cerca giocatore, squadra o video..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder-blue-100/75 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:bg-white/20 transition"
+            />
+            <svg class="w-4 h-4 text-blue-100 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a
+              href="https://whatsapp.com/channel/0029Vb8sFHNId7nIoVzIfw0E"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 rounded-xl bg-emerald-500/90 hover:bg-emerald-400 text-white text-xs font-bold flex items-center gap-1.5 shadow transition shrink-0"
+            >
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="https://www.youtube.com/@HighlightseNotizie"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 rounded-xl bg-rose-600/95 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition shrink-0"
+            >
+              <span>▶ YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Navigazione -->
+      <nav class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-2 overflow-x-auto no-scrollbar text-sm font-medium">
+        <button onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
+        <button onclick="setCategory('Calciomercato')" data-nav="Calciomercato" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Calciomercato</button>
+        <button onclick="setCategory('Serie A')" data-nav="Serie A" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Serie A</button>
+        <button onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
+        <button onclick="setCategory('Approfondimenti')" data-nav="Approfondimenti" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Approfondimenti</button>
+        <button onclick="openVideoModal('all-goals')" class="ml-auto px-3.5 py-1.5 rounded-lg bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white font-semibold shrink-0 flex items-center gap-1.5 shadow transition">
+          <span>▶</span> Tutti i Gol 16ª
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Barra Risultati 16ª Giornata CON VIDEO -->
+  <section class="bg-[#0C1438] border-b border-violet-500/30 shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 animate-pulse"></span>
+          <h2 class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-white">
+            Risultati 16ª Giornata Serie A — Clicca per guardare gli Highlights
+          </h2>
+        </div>
+        <button onclick="openVideoModal('all-goals')" class="text-xs font-semibold text-fuchsia-300 hover:text-white transition">
+          Raccolta gol ▶
+        </button>
+      </div>
+      <div id="results-ticker" class="flex gap-3 overflow-x-auto pb-1.5 no-scrollbar"></div>
+    </div>
+  </section>
+
+  <!-- Contenuto Principale -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Hero + Flash -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      <!-- Primo Piano -->
+      <article class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
+        <div class="relative h-64 sm:h-80 brand-gradient p-6 flex flex-col justify-between overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 800 400" fill="none">
+            <rect x="40" y="30" width="720" height="340" stroke="white" stroke-width="2.5"/>
+            <line x1="400" y1="30" x2="400" y2="370" stroke="white" stroke-width="2.5"/>
+            <circle cx="400" cy="200" r="65" stroke="white" stroke-width="2.5"/>
+            <rect x="40" y="110" width="110" height="180" stroke="white" stroke-width="2.5"/>
+            <rect x="650" y="110" width="110" height="180" stroke="white" stroke-width="2.5"/>
+          </svg>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
+              Mercato Invernale • Live
+            </span>
+            <button onclick="openVideoModal('frosinone-lazio')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <span>▶</span> Guarda Highlights
+            </button>
+          </div>
+          <div class="relative z-10">
+            <h2 onclick="openArticleModal(0)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              Calciomercato LIVE: Abraham ufficiale al Frosinone, Lucca verso il Genoa e André nel mirino del Napoli
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
+              Finestra aperta dal 28 dicembre al 1° febbraio: riflettori su Yildiz, Bastoni, Çalhanoğlu, Amad Diallo, Camarda e i principali intrecci della Serie A.
+            </p>
+          </div>
+        </div>
+        <div class="p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-indigo-50/60 border-t border-slate-100">
+          <div class="flex items-center gap-3 text-xs text-slate-600 font-medium">
+            <span>Di Redazione Highlights e Notizie</span>
+            <span>•</span>
+            <span>Aggiornato alle 11:20</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openArticleModal(0)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+              Leggi l'articolo
+            </button>
+            <button onclick="openVideoModal('supercoppa')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Supercoppa
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Colonna Ultime Notizie Flash -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+        <div class="brand-gradient-soft px-4 py-3 flex items-center justify-between text-white">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider">Ultime Notizie • Flash</h3>
+          <span class="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">LIVE</span>
+        </div>
+        <div id="flash-list" class="divide-y divide-slate-100 flex-1 overflow-y-auto max-h-[370px]"></div>
+      </aside>
+    </section>
+
+    <!-- Sezione Dedicata Calciomercato Board (Giocatori & Trattative) -->
+    <section class="mb-8 bg-white rounded-2xl border border-violet-200/80 shadow-sm overflow-hidden">
+      <div class="brand-gradient px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-500 text-[11px] font-extrabold uppercase tracking-wider">Mercato</span>
+          <h2 class="font-display font-extrabold text-base sm:text-lg">
+            Tabellone Giocatori: Ufficialità, Rinnovi e Trattative
+          </h2>
+        </div>
+        <span class="text-[11px] text-blue-100 font-medium">Sessione invernale • 30 dic 2026</span>
+      </div>
+      <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="mercato-board"></div>
+    </section>
+
+    <!-- Sezione Centrale + Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Griglia Notizie & Calciomercato -->
+      <section class="lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full brand-gradient"></span>
+            <h2 id="feed-title" class="font-display font-extrabold text-xl text-royalDeep">
+              Notizie, Highlights e Calciomercato
+            </h2>
+          </div>
+          <div id="filter-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="active-filter-banner" class="hidden mb-4 px-4 py-2 rounded-xl bg-violet-100 border border-violet-200 text-violet-900 text-xs font-semibold flex items-center justify-between">
+          <span id="active-filter-text"></span>
+          <button onclick="resetFilters()" class="underline hover:text-fuchsia-600">Mostra tutto</button>
+        </div>
+
+        <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4 space-y-6">
+        <!-- Box Video 16ª Giornata -->
+        <div class="bg-[#0C1438] text-white rounded-2xl p-4 shadow-md border border-violet-500/30">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-fuchsia-300">
+              Centro Video 16ª Giornata
+            </h3>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-600/40 border border-blue-400/30">10/10 Match</span>
+          </div>
+          <p class="text-xs text-blue-100/80 mb-3">
+            Seleziona rapidamente qualsiasi partita della 16ª giornata per aprire subito gli highlights ufficiali.
+          </p>
+          <div id="sidebar-video-list" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Classifica (Modello modificabile) -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="brand-gradient-soft px-4 py-3 text-white flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider">Zona Alta Serie A</h3>
+            <span class="text-[11px] opacity-90">Top 8 (Demo)</span>
+          </div>
+          <div class="p-3">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-100 text-left">
+                  <th class="py-1.5">#</th>
+                  <th class="py-1.5">Squadra</th>
+                  <th class="py-1.5 text-center">G</th>
+                  <th class="py-1.5 text-right">PT</th>
+                </tr>
+              </thead>
+              <tbody id="standings-body" class="divide-y divide-slate-100 font-medium"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- I più letti -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-500"></span>
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-royalDeep">I Più Letti</h3>
+          </div>
+          <ol id="most-read-list" class="divide-y divide-slate-100 text-xs"></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="brand-gradient text-blue-100 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-display font-extrabold text-base text-white">Highlights e Notizie</p>
+        <p class="text-blue-100/80 mt-1">Portale indipendente dedicato a Serie A, risultati video e calciomercato.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a
+          href="https://whatsapp.com/channel/0029Vb8sFHNId7nIoVzIfw0E"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-xl bg-emerald-500/90 hover:bg-emerald-400 text-white font-bold shadow transition"
+        >
+          Seguici su WhatsApp
+        </a>
+        <a
+          href="https://www.youtube.com/@HighlightseNotizie"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-xl bg-rose-600/95 hover:bg-rose-500 text-white font-bold shadow transition"
+        >
+          ▶ Canale YouTube
+        </a>
+      </div>
+      <p class="text-blue-100/75 text-center md:text-right">© 2026 Highlights e Notizie • Video incorporati dai canali ufficiali YouTube Serie A, Sky Sport e DAZN.</p>
+    </div>
+  </footer>
+
+  <!-- MODALE VIDEO HIGHLIGHTS -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B22]/85 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-[#0D153A] border border-violet-500/40 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl">
+      <div class="brand-gradient-soft px-4 sm:px-5 py-3 flex items-center justify-between text-white">
+        <div>
+          <p id="vm-meta" class="text-[11px] uppercase tracking-wider font-bold text-blue-100"></p>
+          <h3 id="vm-title" class="font-display font-extrabold text-base sm:text-lg"></h3>
+        </div>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 flex items-center justify-center text-lg font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="relative w-full bg-black" style="padding-top: 56.25%;">
+        <iframe
+          id="vm-iframe"
+          class="absolute inset-0 w-full h-full"
+          src=""
+          title="Video Highlights Serie A"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="p-4 sm:p-5 text-white space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p id="vm-desc" class="text-xs sm:text-sm text-blue-100/90 max-w-2xl"></p>
+          <a
+            id="vm-yt-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl btn-video-gradient text-xs font-bold text-white shadow shrink-0 transition"
+          >
+            Apri su YouTube ↗
+          </a>
+        </div>
+        <div class="pt-3 border-t border-white/10">
+          <p class="text-[11px] uppercase tracking-wider text-fuchsia-300 font-bold mb-2">Passa a un'altra partita:</p>
+          <div id="vm-switcher" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE LETTURA ARTICOLO -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B22]/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl border border-violet-200">
+      <div class="brand-gradient px-6 py-5 text-white flex items-start justify-between gap-4">
+        <div>
+          <span id="am-cat" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-fuchsia-500 text-white mb-2"></span>
+          <h3 id="am-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
+          <p id="am-meta" class="text-xs text-blue-100 mt-2"></p>
+        </div>
+        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 font-bold">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="am-body" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-3"></div>
+        <div id="am-video-cta" class="pt-3 border-t border-slate-100 hidden">
+          <button id="am-video-btn" class="px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
+            ▶ Guarda gli highlights collegati
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MATCHES = [
+      { id: 'frosinone-lazio', home: 'Frosinone', away: 'Lazio', score: '2-6', date: '18 Dic', channel: 'Sky Sport', ytId: 'lfGChbzDHK8', desc: 'Spettacolo biancoceleste allo Stirpe: la Lazio travolge il Frosinone 6-2 nell\'anticipo della 16ª giornata.' },
+      { id: 'lecce-inter', home: 'Lecce', away: 'Inter', score: '1-5', date: '19 Dic', channel: 'Sky Sport', ytId: 'cqzMe0OvcUc', desc: 'Manita nerazzurra al Via del Mare: l\'Inter passa 5-1 sul campo del Lecce.' },
+      { id: 'milan-como', home: 'Milan', away: 'Como', score: '1-1', date: '19 Dic', channel: 'Serie A', ytId: '_PB4Dn1l_1E', desc: 'A San Siro Pulisic firma il vantaggio rossonero al 40\', Nico Paz pareggia al 62\' per il Como.' },
+      { id: 'sassuolo-parma', home: 'Sassuolo', away: 'Parma', score: '4-1', date: '19 Dic', channel: 'Serie A', ytId: 'AziFPpt0tFY', desc: 'Ribaltone neroverde nel derby emiliano: dopo Valeri (40\'), nella ripresa segnano S. Esposito, Thorstvedt, autogol Valeri e Dominguez.' },
+      { id: 'torino-cagliari', home: 'Torino', away: 'Cagliari', score: '1-0', date: '20 Dic', channel: 'DAZN Italia', ytId: 'oQCVsaRHMsk', desc: 'Decide un rigore trasformato da Mandragora al 31\': il Torino torna al successo battendo il Cagliari 1-0.' },
+      { id: 'fiorentina-bologna', home: 'Fiorentina', away: 'Bologna', score: '1-3', date: '20 Dic', channel: 'Serie A', ytId: 'tijLrDK2arQ', desc: 'Pellegrino sblocca per la Viola (12\'), ma nella ripresa Darmian, Piccoli su rigore e Odgaard firmano il tris rossoblù.' },
+      { id: 'genoa-udinese', home: 'Genoa', away: 'Udinese', score: '0-2', date: '20 Dic', channel: 'Sky Sport', ytId: 'GBQexkGssqM', desc: 'Colpo esterno dell\'Udinese a Marassi: 2-0 sul Genoa nella 16ª giornata.' },
+      { id: 'venezia-monza', home: 'Venezia', away: 'Monza', score: '1-2', date: '20 Dic', channel: 'Sky Sport', ytId: '8ti5x2WDNfs', desc: 'Il Monza espugna il Penzo battendo il Venezia 2-1 in una sfida chiave.' },
+      { id: 'roma-juventus', home: 'Roma', away: 'Juventus', score: '0-3', date: '20 Dic', channel: 'Sky Sport', ytId: 'jQ7J1iozXlo', desc: 'Notte da urlo bianconera all\'Olimpico: la Juventus batte nettamente la Roma 3-0.' },
+      { id: 'atalanta-napoli', home: 'Atalanta', away: 'Napoli', score: '2-2', date: '21 Dic', channel: 'Sky Sport', ytId: 'SQzukVOS1_Q', desc: 'Pari spettacolare nel big match del posticipo: 2-2 ricco di emozioni tra Atalanta e Napoli.' }
+    ];
+
+    const EXTRA_VIDEOS = {
+      'all-goals': { home: 'Serie A', away: '16ª Giornata', score: 'TUTTI I GOL', date: '21 Dic', channel: 'DAZN Italia', ytId: 'jXZ0Nyi0Xog', desc: 'La raccolta completa con tutti i gol della 16ª giornata di Serie A Enilive 2026/27.' },
+      'supercoppa': { home: 'Inter', away: 'Lazio', score: 'SUPERCOPPA', date: '23 Dic', channel: 'Serie A', ytId: 'k1UWnh_oU_E', desc: 'La Lazio conquista la EA SPORTS FC Supercup 2026/27 grazie alla doppietta di Isaksen (29\', 56\') e al gol di Spence (76\').' }
+    };
+
+    const TEAMS = [
+      'Atalanta','Bologna','Cagliari','Como','Fiorentina','Frosinone','Genoa','Inter',
+      'Juventus','Lazio','Lecce','Milan','Monza','Napoli','Parma','Roma','Sassuolo','Torino','Udinese','Venezia'
+    ];
+
+    const MERCATO_BOARD = [
+      { player: 'Paulos Abraham', club: 'Frosinone', tag: 'Ufficiale', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Titolo definitivo dall\'Hammarby (5 anni, ~4M €)' },
+      { player: 'Lorenzo Lucca', club: 'Genoa', tag: 'In chiusura', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Visite mediche e firma in programma' },
+      { player: 'André', club: 'Napoli', tag: 'Trattativa', badgeClass: 'bg-violet-100 text-violet-800', detail: 'Contatti con il Corinthians (~10M €); De Bruyne verso PSV' },
+      { player: 'Francesco Camarda', club: 'Milan', tag: 'Rumors', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Ipotesi prestito in Bundesliga; sondaggi su Amad Diallo' },
+      { player: 'Kenan Yildiz', club: 'Juventus', tag: 'Radar Estero', badgeClass: 'bg-indigo-100 text-indigo-800', detail: 'Interesse PSG; valutazioni su Kelly e Zhegrova' },
+      { player: 'Bastoni & Çalhanoğlu', club: 'Inter', tag: 'Rinnovi', badgeClass: 'bg-purple-100 text-purple-800', detail: 'Agenda contratti; idee Gündoğan e Anguissa' },
+      { player: 'Nzola, Mina & Vitinha', club: 'Cagliari', tag: 'Movimenti', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Uscite in valutazione; avanti per una punta con Bonazzoli' },
+      { player: 'Dovbyk, Garnacho & Dorgu', club: 'Roma', tag: 'Incastri', badgeClass: 'bg-blue-100 text-blue-800', detail: 'Piste aperte sul mercato; contatti per de Roon' }
+    ];
+
+    const ARTICLES = [
+      {
+        id: 0,
+        category: 'Calciomercato',
+        team: 'Frosinone',
+        time: '11:20',
+        title: 'Calciomercato LIVE: Abraham ufficiale al Frosinone, Lucca verso il Genoa e André nel mirino del Napoli',
+        summary: 'Sessione invernale già calda: colpo quinquennale per i giallazzurri, visite in vista per Lucca e pista aperta per André.',
+        videoId: 'frosinone-lazio',
+        body: [
+          'La finestra invernale aperta il 28 dicembre entra subito nel vivo: il Frosinone ha ufficializzato l\'arrivo a titolo definitivo di Paulos Abraham dall\'Hammarby con contratto quinquennale.',
+          'In Liguria riflettori puntati su Lorenzo Lucca per il passaggio al Genoa, mentre il Napoli lavora sull\'operazione André con il Corinthians sullo sfondo di un possibile addio di Kevin De Bruyne.'
+        ]
+      },
+      {
+        id: 1,
+        category: 'Calciomercato',
+        team: 'Juventus',
+        time: '10:50',
+        title: 'Juventus: sirene estere su Yildiz, da monitorare Kelly, Zhegrova e le piste Varela e Aït-Nouri',
+        summary: 'La dirigenza bianconera gestisce l\'interesse del PSG per il talento turco e valuta le uscite di gennaio.',
+        videoId: 'roma-juventus',
+        body: [
+          'Sul fronte Juventus resta centrale la gestione di Kenan Yildiz, seguito con attenzione dal PSG, mentre si valutano possibili offerte per Lloyd Kelly ed Edon Zhegrova (osservato anche dalla Lazio).',
+          'In entrata restano sotto osservazione profili come Varela e Aït-Nouri per puntellare le corsie.'
+        ]
+      },
+      {
+        id: 2,
+        category: 'Calciomercato',
+        team: 'Inter',
+        time: '10:15',
+        title: 'Inter: rinnovi sul tavolo per Bastoni e Çalhanoğlu, idee Gündoğan e Anguissa a centrocampo',
+        summary: 'Tra adeguamenti contrattuali e sondaggi d\'esperienza, i nerazzurri pianificano la seconda metà di stagione.',
+        videoId: 'lecce-inter',
+        body: [
+          'In casa Inter l\'agenda di fine anno intreccia i discorsi sui rinnovi di Alessandro Bastoni e Hakan Çalhanoğlu con le valutazioni per la mediana.',
+          'Tra i nomi accostati alla corsia centrale figurano anche İlkay Gündoğan e Frank Anguissa.'
+        ]
+      },
+      {
+        id: 3,
+        category: 'Calciomercato',
+        team: 'Milan',
+        time: '09:40',
+        title: 'Milan: sondaggi su Amad Diallo e Kovačić, Camarda verso il prestito in Bundesliga',
+        summary: 'Tra idee per la trequarti e gestione dei giovani, i rossoneri impostano le prime mosse invernali.',
+        videoId: 'milan-como',
+        body: [
+          'Il Milan valuta rinforzi tra trequarti e centrocampo con i nomi di Amad Diallo e Mateo Kovačić, oltre a seguire l\'evoluzione su Tiago Gabriel e Davide Bartesaghi.',
+          'Per Francesco Camarda si fa largo l\'ipotesi di un prestito in Bundesliga per accumulare minutaggio.'
+        ]
+      },
+      {
+        id: 4,
+        category: 'Calciomercato',
+        team: 'Cagliari',
+        time: '09:05',
+        title: 'Cagliari: Nzola, Mina e Kevin Carlos in uscita, in pole Vitinha e Bonazzoli per l\'attacco',
+        summary: 'Rivoluizione mirata in Sardegna con l\'obiettivo di inserire un riferimento offensivo.',
+        videoId: 'torino-cagliari',
+        body: [
+          'Si preannuncia un gennaio attivo per il Cagliari, alle prese con possibili uscite per M\'Bala Nzola, Yerry Mina e Kevin Carlos.',
+          'Davanti restano calde le piste che portano a Vitinha e Federico Bonazzoli.'
+        ]
+      },
+      {
+        id: 5,
+        category: 'Calciomercato',
+        team: 'Roma',
+        time: '08:30',
+        title: 'Roma: incastri su Dovbyk, Garnacho e Dorgu, avanti i discorsi per il rinnovo di de Roon',
+        summary: 'Trattative e sondaggi per completare l\'organico giallorosso tra fasce e attacco.',
+        videoId: 'atalanta-napoli',
+        body: [
+          'La Roma osserva diversi dossier tra mercato in entrata e uscite, con i nomi di Artem Dovbyk, Alejandro Garnacho e Patrick Dorgu al centro dei rumors.',
+          'Sul fronte spogliatoio restano aperti i contatti per il prolungamento di Marten de Roon.'
+        ]
+      },
+      {
+        id: 6,
+        category: 'Serie A',
+        team: 'Lazio',
+        time: '07:55',
+        title: 'Lazio travolgente tra Supercoppa e 16ª giornata: 6-2 a Frosinone e trofeo contro l\'Inter',
+        summary: 'Isaksen decisivo in finale, mentre sul mercato si segue anche la situazione di Zhegrova.',
+        videoId: 'supercoppa',
+        body: [
+          'La Lazio chiude il 2026 con il trofeo di Supercoppa alzato contro l\'Inter e il 6-2 rifilato al Frosinone.',
+          'In parallelo la società valuta eventuali opportunità invernali sulle fasce.'
+        ]
+      },
+      {
+        id: 7,
+        category: 'Approfondimenti',
+        team: 'Bologna',
+        time: '07:20',
+        title: 'Fiorentina su Torreira, Bologna al lavoro per il rientro anticipato di Raimondo',
+        summary: 'Movimenti mirati tra centrocampo e attacco per consolidare la corsa europea.',
+        videoId: 'fiorentina-bologna',
+        body: [
+          'La Fiorentina valuta Lucas Torreira per dare ordine alla mediana, mentre il Bologna studia il rientro anticipato di Antonio Raimondo.',
+          'Con il mercato aperto fino al 1° febbraio, gli incastri tra prestiti e riscatti restano numerosi.'
+        ]
+      }
+    ];
+
+    const STANDINGS_DEMO = [
+      { pos: 1, team: 'Lazio', g: 16, pt: 37 },
+      { pos: 2, team: 'Inter', g: 16, pt: 35 },
+      { pos: 3, team: 'Milan', g: 16, pt: 33 },
+      { pos: 4, team: 'Juventus', g: 16, pt: 32 },
+      { pos: 5, team: 'Napoli', g: 16, pt: 31 },
+      { pos: 6, team: 'Atalanta', g: 16, pt: 30 },
+      { pos: 7, team: 'Bologna', g: 16, pt: 28 },
+      { pos: 8, team: 'Roma', g: 16, pt: 27 }
+    ];
+
+    let activeCategory = 'Tutte';
+    let activeTeam = null;
+    let searchQuery = '';
+
+    document.getElementById('logo-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('site-logo-img');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        document.getElementById('logo-fallback-svg').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function renderTeamBar() {
+      const el = document.getElementById('team-bar');
+      el.innerHTML = TEAMS.map(t => `
+        <button onclick="setTeam('${t}')" class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
+          activeTeam === t
+            ? 'bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 text-white font-bold'
+            : 'hover:bg-white/10 text-slate-300'
+        }">${t}</button>
+      `).join('');
+    }
+
+    function renderMercatoBoard() {
+      const el = document.getElementById('mercato-board');
+      el.innerHTML = MERCATO_BOARD.map(item => `
+        <div onclick="setTeam('${item.club}')" class="cursor-pointer rounded-xl border border-slate-200/90 hover:border-violet-400 bg-slate-50/70 hover:bg-indigo-50/60 p-3.5 transition">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-bold text-royal uppercase tracking-wide">${item.club}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.tag}</span>
+          </div>
+          <p class="font-display font-extrabold text-sm text-royalDeep">${item.player}</p>
+          <p class="text-xs text-slate-600 mt-1 leading-snug">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderResultsTicker() {
+      const el = document.getElementById('results-ticker');
+      el.innerHTML = MATCHES.map(m => `
+        <div onclick="openVideoModal('${m.id}')"
+          class="cursor-pointer shrink-0 w-48 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-fuchsia-400/70 p-2.5 text-white transition group">
+          <div class="flex items-center justify-between text-[10px] text-blue-200 mb-1.5">
+            <span class="font-bold uppercase tracking-wider text-fuchsia-300">Finale</span>
+            <span>${m.date}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span class="truncate">${m.home}</span>
+            <span class="font-display font-extrabold text-sm px-2 py-0.5 rounded bg-royalDeep/80 text-white ml-2">${m.score.split('-')[0]}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold mt-1">
+            <span class="truncate">${m.away}</span>
+            <span class="font-display font-extrabold text-sm px-2 py-0.5 rounded bg-royalDeep/80 text-white ml-2">${m.score.split('-')[1]}</span>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-[10px] text-blue-200/80">${m.channel}</span>
+            <span class="px-2 py-0.5 rounded-md btn-video-gradient text-[10px] font-bold text-white shadow group-hover:scale-105 transition">
+              ▶ Video
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSidebarVideos() {
+      const el = document.getElementById('sidebar-video-list');
+      el.innerHTML = MATCHES.map(m => `
+        <button onclick="openVideoModal('${m.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-left transition">
+          <div>
+            <p class="text-xs font-semibold text-white">${m.home} - ${m.away} <span class="text-fuchsia-300 font-bold ml-1">${m.score}</span></p>
+            <p class="text-[10px] text-blue-200/75">${m.channel} • Highlights</p>
+          </div>
+          <span class="w-7 h-7 rounded-full btn-video-gradient flex items-center justify-center text-[11px] font-bold shrink-0">▶</span>
+        </button>
+      `).join('');
+    }
+
+    function renderFlash() {
+      const el = document.getElementById('flash-list');
+      el.innerHTML = ARTICLES.slice(0, 6).map(a => `
+        <div onclick="openArticleModal(${a.id})" class="cursor-pointer p-3.5 hover:bg-indigo-50/70 transition flex gap-3 items-start">
+          <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-700">${a.time}</span>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-600">${a.category}</span>
+            <p class="text-xs font-semibold text-slate-800 leading-snug mt-0.5 hover:text-royal">${a.title}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFilterPills() {
+      const cats = ['Tutte', 'Calciomercato', 'Serie A', 'Highlights', 'Approfondimenti'];
+      document.getElementById('filter-pills').innerHTML = cats.map(c => `
+        <button onclick="setCategory('${c}')" class="px-3 py-1 rounded-full text-xs font-semibold transition ${
+          activeCategory === c
+            ? 'btn-video-gradient text-white shadow'
+            : 'bg-white text-slate-600 border border-slate-200 hover:border-violet-400 hover:text-violet-700'
+        }">${c}</button>
+      `).join('');
+    }
+
+    function renderNewsGrid() {
+      const grid = document.getElementById('news-grid');
+      const filtered = ARTICLES.filter(a => {
+        const matchCat = activeCategory === 'Tutte' || a.category === activeCategory;
+        const matchTeam = !activeTeam || a.team.toLowerCase() === activeTeam.toLowerCase() || a.title.toLowerCase().includes(activeTeam.toLowerCase());
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.team.toLowerCase().includes(q) || a.body.join(' ').toLowerCase().includes(q);
+        return matchCat && matchTeam && matchSearch;
+      });
+
+      const banner = document.getElementById('active-filter-banner');
+      if (activeTeam || searchQuery.trim()) {
+        banner.classList.remove('hidden');
+        document.getElementById('active-filter-text').textContent =
+          `Filtro attivo: ${activeTeam ? 'Squadra ' + activeTeam : ''}${activeTeam && searchQuery ? ' • ' : ''}${searchQuery ? 'Ricerca "' + searchQuery + '"' : ''} (${filtered.length} risultati)`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">Nessuna notizia trovata per questo filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
+          <div class="h-1.5 brand-gradient-soft"></div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-[11px] mb-2">
+              <span class="font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-royal border border-indigo-100">${a.category}</span>
+              <span class="text-slate-400 font-medium">${a.time}</span>
+            </div>
+            <h3 onclick="openArticleModal(${a.id})" class="cursor-pointer font-display font-bold text-base text-royalDeep leading-snug hover:text-violet-700 transition">
+              ${a.title}
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">${a.summary}</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button onclick="openArticleModal(${a.id})" class="text-xs font-bold text-royal hover:text-fuchsia-600 transition">
+                Leggi →
+              </button>
+              ${a.videoId ? `
+                <button onclick="openVideoModal('${a.videoId}')" class="px-3 py-1 rounded-lg btn-video-gradient text-white text-[11px] font-bold transition">
+                  ▶ Video
+                </button>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderStandings() {
+      document.getElementById('standings-body').innerHTML = STANDINGS_DEMO.map(r => `
+        <tr class="hover:bg-indigo-50/60 transition">
+          <td class="py-2 font-bold ${r.pos <= 4 ? 'text-royal' : 'text-violet-600'}">${r.pos}</td>
+          <td class="py-2 font-semibold text-slate-800">${r.team}</td>
+          <td class="py-2 text-center text-slate-500">${r.g}</td>
+          <td class="py-2 text-right font-display font-extrabold text-royalDeep">${r.pt}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMostRead() {
+      document.getElementById('most-read-list').innerHTML = ARTICLES.slice(0, 5).map((a, idx) => `
+        <li onclick="openArticleModal(${a.id})" class="cursor-pointer px-4 py-3 hover:bg-indigo-50/60 transition flex items-start gap-3">
+          <span class="font-display font-extrabold text-base text-fuchsia-600 leading-none">${idx + 1}</span>
+          <span class="font-semibold text-slate-700 hover:text-royal leading-snug">${a.title}</span>
+        </li>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isAct = btn.dataset.nav === cat;
+        btn.className = isAct
+          ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
+          : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
+      });
+      renderFilterPills();
+      renderNewsGrid();
+    }
+
+    function setTeam(team) {
+      activeTeam = activeTeam === team ? null : team;
+      renderTeamBar();
+      renderNewsGrid();
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      activeCategory = 'Tutte';
+      activeTeam = null;
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderTeamBar();
+      setCategory('Tutte');
+    }
+
+    function openVideoModal(matchId) {
+      const m = MATCHES.find(x => x.id === matchId) || EXTRA_VIDEOS[matchId];
+      if (!m) return;
+      document.getElementById('vm-meta').textContent = `${m.channel} • ${m.date} • Highlights Ufficiali`;
+      document.getElementById('vm-title').textContent = `${m.home} - ${m.away} (${m.score})`;
+      document.getElementById('vm-desc').textContent = m.desc;
+      document.getElementById('vm-yt-link').href = `https://www.youtube.com/watch?v=${m.ytId}`;
+      document.getElementById('vm-iframe').src = `https://www.youtube.com/embed/${m.ytId}?autoplay=1&rel=0`;
+
+      const switcher = document.getElementById('vm-switcher');
+      switcher.innerHTML = MATCHES.map(item => `
+        <button onclick="openVideoModal('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition ${
+          item.id === matchId
+            ? 'btn-video-gradient text-white shadow'
+            : 'bg-white/10 hover:bg-white/20 text-blue-100'
+        }">${item.home}-${item.away} ${item.score}</button>
+      `).join('');
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('vm-iframe').src = '';
+      const modal = document.getElementById('video-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openArticleModal(id) {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('am-cat').textContent = a.category;
+      document.getElementById('am-title').textContent = a.title;
+      document.getElementById('am-meta').textContent = `Redazione Highlights e Notizie • ${a.time}`;
+      document.getElementById('am-body').innerHTML = a.body.map(p => `<p>${p}</p>`).join('');
+
+      const cta = document.getElementById('am-video-cta');
+      if (a.videoId) {
+        cta.classList.remove('hidden');
+        document.getElementById('am-video-btn').onclick = () => {
+          closeArticleModal();
+          openVideoModal(a.videoId);
+        };
+      } else {
+        cta.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderNewsGrid();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeArticleModal();
+      }
+    });
+
+    renderTeamBar();
+    renderMercatoBoard();
+    renderResultsTicker();
+    renderSidebarVideos();
+    renderFlash();
+    renderFilterPills();
+    renderNewsGrid();
+    renderStandings();
+    renderMostRead();
+  </script>
+</body>
+</html>
