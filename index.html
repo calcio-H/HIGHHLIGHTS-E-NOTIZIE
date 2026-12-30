@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Highlights e Notizie — Serie A, Risultati Video e Calciomercato</title>
+  <link rel="icon" type="image/png" href="image (2)_2.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,7 +60,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-fuchsia-500 selection:text-white">
+<body id="top" class="antialiased selection:bg-fuchsia-500 selection:text-white">
 
   <!-- Barra Squadre Serie A -->
   <div class="bg-[#080E2A] border-b border-white/10 text-slate-200 text-xs">
@@ -76,50 +77,27 @@
     <div class="max-w-7xl mx-auto px-4 py-3.5">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <!-- Logo in alto a sinistra + Titolo -->
-        <div class="flex items-center gap-3.5">
-          <div class="relative group">
-            <label for="logo-upload" title="Clicca per caricare/cambiare il tuo logo"
-              class="cursor-pointer block w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-[2px] bg-gradient-to-br from-cyan-400 via-violet-400 to-fuchsia-500 shadow-lg shadow-fuchsia-900/40 transition-transform group-hover:scale-105">
-              <div class="w-full h-full rounded-[14px] bg-white overflow-hidden flex items-center justify-center relative">
-                <img
-                  id="site-logo-img"
-                  src="1000031594 (1).png"
-                  alt="Logo Highlights e Notizie"
-                  class="w-full h-full object-contain p-0.5"
-                  onerror="this.style.display='none'; document.getElementById('logo-fallback-svg').classList.remove('hidden');"
-                />
-                <svg id="logo-fallback-svg" class="hidden w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="lgNeon" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#1D4ED8"/>
-                      <stop offset="0.55" stop-color="#7C3AED"/>
-                      <stop offset="1" stop-color="#EC4899"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M12 52C16 32 24 18 48 10" stroke="url(#lgNeon)" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M20 54C26 38 35 26 54 20" stroke="#0B1336" stroke-width="4.5" stroke-linecap="round"/>
-                  <path d="M10 38C22 28 34 26 52 34" stroke="url(#lgNeon)" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="46" cy="14" r="4" fill="#EC4899"/>
-                </svg>
-                <span class="absolute inset-0 bg-[#0B1336]/70 text-[9px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center leading-tight px-1">
-                  Cambia logo
-                </span>
-              </div>
-            </label>
-            <input id="logo-upload" type="file" accept="image/*" class="hidden" />
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-12 h-12 rounded-2xl bg-white p-1 shadow-lg ring-2 ring-fuchsia-400/60 overflow-hidden flex items-center justify-center">
+            <img
+              id="site-logo-img"
+              src="image (2)_2.png"
+              alt="Logo Highlights e Notizie"
+              class="w-full h-full object-cover scale-[2.2] transition-transform duration-300 group-hover:scale-[2.45]"
+              onerror="this.style.display='none'; document.getElementById('logo-fallback-svg').classList.remove('hidden');"
+            />
+            <svg id="logo-fallback-svg" class="hidden w-8 h-8 text-royalDeep" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4" />
+              <text x="32" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">H</text>
+            </svg>
           </div>
-
-          <div>
-            <a href="#" onclick="resetFilters(event)" class="block">
-              <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none text-white drop-shadow">
-                Highlights <span class="text-brand-gradient">e Notizie</span>
-              </h1>
-            </a>
-            <p class="text-[11px] sm:text-xs text-blue-100/90 mt-1 font-medium tracking-wide">
-              Mercoledì 30 dicembre 2026 • Calciomercato Invernale 2027, 16ª Giornata e Video Ufficiali
-            </p>
+          <div class="leading-tight">
+            <span class="block font-extrabold tracking-tight text-white text-base sm:text-lg">
+              Highlights <span class="text-fuchsia-300">e</span> Notizie
+            </span>
+            <span class="block text-[11px] text-blue-200/90">Serie A • Mercato • Video</span>
           </div>
-        </div>
+        </a>
 
         <!-- Ricerca + Link Social -->
         <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -487,19 +465,6 @@
 
     let activeCategory = 'Tutte';
     let activeTeam = null;
-
-    document.getElementById('logo-upload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = document.getElementById('site-logo-img');
-        img.src = ev.target.result;
-        img.style.display = 'block';
-        document.getElementById('logo-fallback-svg').classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    });
 
     function renderTeamBar() {
       const el = document.getElementById('team-bar');
