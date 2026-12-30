@@ -271,18 +271,6 @@
           </div>
         </div>
 
-        <!-- Prossimo Turno 17ª Giornata -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-fuchsia-500"></span>
-              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-royalDeep">17ª Giornata • Anticipi</h3>
-            </div>
-            <span class="text-[10px] font-bold text-royal">2-3 gen</span>
-          </div>
-          <ul id="next-round-list" class="divide-y divide-slate-100 text-xs"></ul>
-        </div>
-
         <!-- Calendario Completo 17ª Giornata -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div class="brand-gradient-soft px-4 py-3 text-white flex items-center justify-between">
@@ -498,14 +486,6 @@
       { pos: 8, team: 'Bologna', g: 16, pt: 25 }
     ];
 
-    const NEXT_ROUND_17 = [
-      { match: 'Cagliari - Genoa', slot: 'Sab 2 gen • 12:30' },
-      { match: 'Fiorentina - Lazio', slot: 'Sab 2 gen • 15:00' },
-      { match: 'Monza - Milan', slot: 'Sab 2 gen • 20:45' },
-      { match: 'Parma - Napoli', slot: 'Dom 3 gen • 18:00' },
-      { match: 'Bologna - Juventus', slot: 'Dom 3 gen • 20:45' }
-    ];
-
     const FULL_ROUND_17 = [
       { match: 'Cagliari - Genoa', slot: 'Sab 2 gen • 12:30' },
       { match: 'Torino - Venezia', slot: 'Sab 2 gen • 15:00' },
@@ -611,15 +591,6 @@
           <td class="py-2 text-center text-slate-500">${r.g}</td>
           <td class="py-2 text-right font-display font-extrabold text-royalDeep">${r.pt}</td>
         </tr>
-      `).join('');
-    }
-
-    function renderNextRound() {
-      document.getElementById('next-round-list').innerHTML = NEXT_ROUND_17.map(r => `
-        <li class="px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-semibold text-slate-700">${r.match}</span>
-          <span class="text-[11px] text-slate-500 shrink-0">${r.slot}</span>
-        </li>
       `).join('');
     }
 
@@ -738,7 +709,6 @@
     renderSidebarVideos();
     renderFlash();
     renderStandings();
-    renderNextRound();
     renderFullRound17();
   </script>
 </body>
