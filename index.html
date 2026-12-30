@@ -244,31 +244,11 @@
       </aside>
     </section>
 
-    <!-- Sezione Dedicata Calciomercato Board -->
-    <section class="mb-8 bg-white rounded-2xl border border-violet-200/80 shadow-sm overflow-hidden">
-      <div class="brand-gradient px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-500 text-[11px] font-extrabold uppercase tracking-wider">Mercato</span>
-          <h2 class="font-display font-extrabold text-base sm:text-lg">
-            Tabellone Giocatori: Ufficialità e Trattative del Momento
-          </h2>
-        </div>
-        <span class="text-[11px] text-blue-100 font-medium">Sessione invernale • 30 dic 2026</span>
-      </div>
-      <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="mercato-board"></div>
-    </section>
-
     <!-- Sezione Centrale + Sidebar -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Griglia Notizie & Calciomercato -->
       <section class="lg:col-span-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-1.5 h-7 rounded-full brand-gradient"></span>
-            <h2 id="feed-title" class="font-display font-extrabold text-xl text-royalDeep">
-              Notizie, Highlights e Calciomercato
-            </h2>
-          </div>
+        <div class="flex flex-wrap items-center justify-end gap-3 mb-4">
           <div id="filter-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
@@ -463,17 +443,6 @@
       'Juventus','Lazio','Lecce','Milan','Monza','Napoli','Parma','Roma','Sassuolo','Torino','Udinese','Venezia'
     ];
 
-    const MERCATO_BOARD = [
-      { player: 'Diógenes Vinícius', club: 'Santos', tag: 'Tragedia', badgeClass: 'bg-slate-800 text-white', detail: 'Ritrovato senza vita il portiere 25enne dopo il naufragio ad Armação dos Búzios; 4 vittime' },
-      { player: 'Lorenzo Lucca', club: 'Genoa', tag: 'Visite', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Iniziate le visite a Pegli: prestito con riscatto a 30M € e controriscatto Napoli a 31,5M €' },
-      { player: 'André', club: 'Napoli', tag: 'Visite', badgeClass: 'bg-emerald-100 text-emerald-800', detail: 'Arrivato in Italia per le visite mediche; Kevin De Bruyne vuole solo il PSV' },
-      { player: 'Vitinha', club: 'Parma', tag: 'Sorpasso', badgeClass: 'bg-violet-100 text-violet-800', detail: 'Con Lucca al Genoa, il Parma si inserisce e supera il Cagliari' },
-      { player: 'Josip Sutalo', club: 'Lazio', tag: 'Riscatto', badgeClass: 'bg-blue-100 text-blue-800', detail: 'La Lazio prepara il riscatto anticipato dall\'Ajax a 7,5M €; offerti 40M € per Isaksen (respinti)' },
-      { player: 'Federico Chiesa', club: 'Roma', tag: 'Rumors', badgeClass: 'bg-indigo-100 text-indigo-800', detail: 'Proposto ai giallorossi; resta un\'idea per fine mercato se non si chiude il titolare' },
-      { player: 'Lloyd Kelly', club: 'Juventus', tag: 'Premier', badgeClass: 'bg-purple-100 text-purple-800', detail: 'Seguito da Manchester United, Crystal Palace e Sunderland (clausola ~40M €)' },
-      { player: 'Zhegrova & Okoli', club: 'Serie A', tag: 'Incastri', badgeClass: 'bg-fuchsia-100 text-fuchsia-800', detail: 'Zhegrova seguito dalla Lazio ma la Juve preferisce l\'estero; Okoli tra Cagliari, Genoa e Parma' }
-    ];
-
     const ARTICLES = [
       {
         id: 0,
@@ -601,20 +570,6 @@
             ? 'bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 text-white font-bold'
             : 'hover:bg-white/10 text-slate-300'
         }">${t}</button>
-      `).join('');
-    }
-
-    function renderMercatoBoard() {
-      const el = document.getElementById('mercato-board');
-      el.innerHTML = MERCATO_BOARD.map(item => `
-        <div onclick="setTeam('${item.club}')" class="cursor-pointer rounded-xl border border-slate-200/90 hover:border-violet-400 bg-slate-50/70 hover:bg-indigo-50/60 p-3.5 transition">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-bold text-royal uppercase tracking-wide">${item.club}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.tag}</span>
-          </div>
-          <p class="font-display font-extrabold text-sm text-royalDeep">${item.player}</p>
-          <p class="text-xs text-slate-600 mt-1 leading-snug">${item.detail}</p>
-        </div>
       `).join('');
     }
 
@@ -870,7 +825,6 @@
     });
 
     renderTeamBar();
-    renderMercatoBoard();
     renderResultsTicker();
     renderSidebarVideos();
     renderFlash();
