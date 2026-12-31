@@ -165,16 +165,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
               Mercato Invernale • Live
             </span>
-            <button type="button" onclick="openVideoModal('roma-juventus')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button type="button" onclick="openVideoModal('milan-como')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
             </button>
           </div>
           <div class="relative z-10">
-            <h2 onclick="openArticleModal(7)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Ultim'ora: accordo verbale per Dovbyk al Valencia, Vitinha al Cagliari a 5,5M
+            <h2 onclick="openArticleModal(8)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              Milan, niente Araujo: sì al Nottingham Forest. Chiesa segna dopo 11 mesi
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Aggiornamenti del 31 dicembre: visite in attesa per l'ucraino, Politano-Besiktas fermo, Noa Lang in uscita e Vitik al Borussia Mönchengladbach.
+              Aggiornamenti del 31 dicembre: accordo verbale Dovbyk-Valencia, Vitinha al Cagliari a 5,5M e gol di Chiesa che complica gennaio.
             </p>
           </div>
         </div>
@@ -185,11 +185,11 @@
             <span>Aggiornato 31 dic 2026</span>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openArticleModal(7)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+            <button type="button" onclick="openArticleModal(8)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button type="button" onclick="openVideoModal('atalanta-napoli')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Atalanta-Napoli
+            <button type="button" onclick="openVideoModal('milan-como')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Milan-Como
             </button>
           </div>
         </div>
@@ -365,6 +365,32 @@
 
     const ARTICLES = [
       {
+        id: 8,
+        category: 'Calciomercato',
+        team: 'Milan',
+        time: '13:05',
+        title: 'Milan, niente Araujo: va in Premier, ha già detto sì al Nottingham Forest',
+        summary: 'Maxi Araujo ha detto sì al Nottingham Forest: offerta da 48 milioni, lo Sporting ne chiede almeno 50. Il Milan era interessato.',
+        videoId: 'milan-como',
+        body: [
+          'Sfuma la pista Maxi Araujo per il Milan: l\'esterno seguito dai rossoneri ha già detto sì al trasferimento in Premier League al Nottingham Forest.',
+          'Il club inglese ha presentato un\'offerta da 48 milioni di euro, mentre lo Sporting ne chiede almeno 50 per chiudere definitivamente l\'operazione.'
+        ]
+      },
+      {
+        id: 9,
+        category: 'Calciomercato',
+        team: 'Roma',
+        time: '12:55',
+        title: 'Chiesa, un gol che complica tutto? Segna dopo 11 mesi ma a gennaio rischia di restare prigioniero',
+        summary: 'Chiesa segna al primo pallone toccato dopo 11 mesi, ma resta fuori lista Champions e con soli 30 minuti in Premier: il gol complica gennaio.',
+        videoId: 'roma-juventus',
+        body: [
+          'Federico Chiesa torna al gol al primo pallone toccato dopo 11 mesi di attesa, ma la rete potrebbe paradossalmente complicare il suo mercato di gennaio.',
+          'Nonostante sia fuori dalla lista Champions e abbia accumulato appena 30 minuti in Premier League, l\'attaccante rischia ora di restare bloccato.'
+        ]
+      },
+      {
         id: 7,
         category: 'Calciomercato',
         team: 'Roma',
@@ -445,6 +471,22 @@
     ];
 
     const FLASH_NEWS = [
+      {
+        time: '13:05',
+        category: 'CALCIOMERCATO',
+        title: 'Milan, niente Maxi Araujo: ha già detto sì al Nottingham Forest',
+        summary: 'Offerta da 48 milioni, lo Sporting ne chiede almeno 50.',
+        bgClass: 'bg-white',
+        articleId: 8
+      },
+      {
+        time: '12:55',
+        category: 'CALCIOMERCATO',
+        title: 'Chiesa segna dopo 11 mesi, ma a gennaio rischia di restare bloccato',
+        summary: 'Fuori lista Champions e soli 30 minuti in Premier: il gol complica l\'uscita.',
+        bgClass: 'bg-violet-50/70',
+        articleId: 9
+      },
       {
         time: '11:48',
         category: 'CALCIOMERCATO',
