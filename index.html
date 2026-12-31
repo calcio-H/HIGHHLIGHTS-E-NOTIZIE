@@ -41,11 +41,6 @@
     .brand-gradient-soft {
       background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 35%, #8B5CF6 70%, #EC4899 100%);
     }
-    .text-brand-gradient {
-      background: linear-gradient(90deg, #60A5FA 0%, #C084FC 50%, #F472B6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
     .btn-video-gradient {
       background: linear-gradient(135deg, #1D4ED8 0%, #7C3AED 55%, #EC4899 100%);
     }
@@ -99,7 +94,7 @@
           </div>
         </a>
 
-        <!-- Ricerca + Link Social -->
+        <!-- Link Social -->
         <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <div class="flex items-center gap-2">
             <a
@@ -124,12 +119,12 @@
 
       <!-- Menu Navigazione -->
       <nav class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-2 overflow-x-auto no-scrollbar text-sm font-medium">
-        <button onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
-        <button onclick="setCategory('Calciomercato')" data-nav="Calciomercato" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Calciomercato</button>
-        <button onclick="setCategory('Serie A')" data-nav="Serie A" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Serie A</button>
-        <button onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
-        <button onclick="setCategory('Approfondimenti')" data-nav="Approfondimenti" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Approfondimenti</button>
-        <button onclick="openVideoModal('frosinone-lazio')" class="ml-auto px-3.5 py-1.5 rounded-lg bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white font-semibold shrink-0 flex items-center gap-1.5 shadow transition">
+        <button type="button" onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
+        <button type="button" onclick="setCategory('Calciomercato')" data-nav="Calciomercato" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Calciomercato</button>
+        <button type="button" onclick="setCategory('Serie A')" data-nav="Serie A" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Serie A</button>
+        <button type="button" onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
+        <button type="button" onclick="setCategory('Approfondimenti')" data-nav="Approfondimenti" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Approfondimenti</button>
+        <button type="button" onclick="openVideoModal('frosinone-lazio')" class="ml-auto px-3.5 py-1.5 rounded-lg bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white font-semibold shrink-0 flex items-center gap-1.5 shadow transition">
           <span>▶</span> Highlights 16ª
         </button>
       </nav>
@@ -170,16 +165,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
               Mercato Invernale • Live
             </span>
-            <button onclick="openVideoModal('genoa-udinese')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button type="button" onclick="openVideoModal('roma-juventus')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
             </button>
           </div>
           <div class="relative z-10">
-            <h2 onclick="openArticleModal(0)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma
+            <h2 onclick="openArticleModal(7)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              Ultim'ora: accordo verbale per Dovbyk al Valencia, Vitinha al Cagliari a 5,5M
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.
+              Aggiornamenti del 31 dicembre: visite in attesa per l'ucraino, Politano-Besiktas fermo, Noa Lang in uscita e Vitik al Borussia Mönchengladbach.
             </p>
           </div>
         </div>
@@ -187,14 +182,14 @@
           <div class="flex items-center gap-3 text-xs text-slate-600 font-medium">
             <span>Di Redazione Highlights e Notizie</span>
             <span>•</span>
-            <span>Aggiornato 30 dic 2026</span>
+            <span>Aggiornato 31 dic 2026</span>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="openArticleModal(0)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+            <button type="button" onclick="openArticleModal(7)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button onclick="openVideoModal('genoa-udinese')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Genoa-Udinese
+            <button type="button" onclick="openVideoModal('atalanta-napoli')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Atalanta-Napoli
             </button>
           </div>
         </div>
@@ -210,9 +205,8 @@
       </aside>
     </section>
 
-    <!-- Sezione Centrale + Sidebar -->
+    <!-- Sezione Classifica + Calendario Completo 17ª -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Sidebar -->
       <aside class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Classifica -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -284,7 +278,7 @@
           <p id="vm-meta" class="text-[11px] uppercase tracking-wider font-bold text-blue-100"></p>
           <h3 id="vm-title" class="font-display font-extrabold text-base sm:text-lg"></h3>
         </div>
-        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 flex items-center justify-center text-lg font-bold transition">
+        <button type="button" onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 flex items-center justify-center text-lg font-bold transition">
           ✕
         </button>
       </div>
@@ -332,18 +326,18 @@
           <h3 id="am-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
           <p id="am-meta" class="text-xs text-blue-100 mt-2"></p>
         </div>
-        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 font-bold">
+        <button type="button" onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 font-bold">
           ✕
         </button>
       </div>
       <div class="p-6 space-y-4">
         <div id="am-body" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-3"></div>
-        <div id="am-video-cta" class="pt-3 border-t border-slate-100 hidden">
-          <button id="am-video-btn" class="px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
+        <div id="am-video-cta" class="pt-3 border-t border-slate-100 hidden flex flex-wrap gap-2">
+          <button type="button" id="am-video-btn" class="px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
             ▶ Guarda gli highlights collegati
           </button>
           <a id="am-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
-            ▶ Guarda il video su Facebook ↗
+            ▶ Apri video YouTube ↗
           </a>
         </div>
       </div>
@@ -371,116 +365,133 @@
 
     const ARTICLES = [
       {
-        id: 0,
+        id: 7,
         category: 'Calciomercato',
-        team: 'Genoa',
-        time: '14:10',
-        title: 'Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma',
-        summary: 'Mercoledì 30 dicembre infuocato: Lucca verso la firma col Grifone, André a Villa Stuart e tanti incastri tra Serie A e Premier.',
-        videoId: 'genoa-udinese',
+        team: 'Roma',
+        time: '11:48',
+        title: 'Ultim\'ora: accordo verbale per Artem Dovbyk al Valencia, visite decisive',
+        summary: 'Ingaggio interamente coperto, 500mila euro alla Roma e diritto di riscatto non obbligatorio a 17 milioni.',
+        videoId: 'roma-juventus',
         body: [
-          'Lorenzo Lucca è a Pegli per le visite mediche con il Genoa: prestito fino a giugno con diritto di riscatto a 30 milioni di euro e controriscatto in favore del Napoli a 31,5 milioni.',
-          'In casa Napoli è arrivato in Italia André per le visite mediche, mentre Kevin De Bruyne vuole solo il PSV Eindhoven. Intanto con Lucca al Genoa si sblocca Vitinha: il Parma si è inserito superando il Cagliari.',
-          'La Lazio valuta il riscatto anticipato di Josip Sutalo dall\'Ajax (7,5 milioni) e ha respinto un\'offerta dall\'Inghilterra da circa 40 milioni per Gustav Isaksen; Federico Chiesa è stato proposto alla Roma come possibile occasione di fine mercato.'
+          'È arrivato l\'accordo verbale per il trasferimento di Artem Dovbyk al Valencia: il club spagnolo coprirà l\'intero ingaggio e verserà 500mila euro alla Roma.',
+          'Nell\'intesa è previsto anche un diritto di riscatto non obbligatorio fissato a 17 milioni di euro; restano da completare le visite mediche.'
         ]
       },
       {
         id: 1,
-        category: 'Approfondimenti',
-        team: 'Santos',
-        time: '13:45',
-        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
-        summary: 'Il 25enne era in vacanza ad Armação dos Búzios: nell\'incidente in mare morti anche il figlio di 11 mesi, la madre e la tata.',
-        videoId: null,
+        category: 'Calciomercato',
+        team: 'Cagliari',
+        time: '11:17',
+        title: 'Vitinha al Cagliari: prestito con riscatto che può diventare obbligo a 5,5 milioni',
+        summary: 'Operazione chiusa con il Genoa per l\'attaccante, oltre all\'ufficialità di Lucca al Grifone e al rinnovo di Hermoso.',
+        videoId: 'genoa-udinese',
         body: [
-          'Il calcio brasiliano è sotto shock per la conferma del ritrovamento senza vita di Diógenes Vinícius da Silva, portiere titolare del Santos di 25 anni, rimasto coinvolto in un grave incidente in mare ad Armação dos Búzios (stato di Rio de Janeiro).',
-          'Nell\'incidente hanno perso la vita anche il figlio Miguel Vinícius (11 mesi), la madre del portiere e la babysitter. La moglie Maria Clara Coutinho è sopravvissuta con lievi ferite ed è sotto shock.',
-          'Il conducente di uno dei motoscafi è stato arrestato in flagranza di reato; restano aperte due indagini (penale e nautica) per chiarire la dinamica, le condizioni di sicurezza e un eventuale sovraccarico.'
+          'Vitinha passa al Cagliari dal Genoa in prestito con diritto di riscatto che può trasformarsi in obbligo a 5,5 milioni di euro.',
+          'Restano caldi anche gli altri dossier: Lorenzo Lucca è ufficiale al Genoa, Mario Hermoso ha rinnovato con la Roma fino al 2028 e Wesley è tornato in gruppo.'
         ]
       },
       {
-        id: 2,
+        id: 4,
         category: 'Calciomercato',
-        team: 'Juventus',
-        time: '12:50',
-        title: 'Juventus: tre club di Premier League su Kelly, Zhegrova nel mirino della Lazio',
-        summary: 'Manchester United, Crystal Palace e Sunderland seguono il difensore bianconero; su Zhegrova la Juve preferisce l\'estero.',
-        videoId: 'roma-juventus',
+        team: 'Napoli',
+        time: '00:54',
+        title: 'Mercato Napoli: frena Politano-Besiktas, Noa Lang spinge per partire a gennaio',
+        summary: 'L\'operazione per l\'esterno non decolla; il club azzurro ad oggi non apre al prestito per Noa Lang.',
+        videoId: 'atalanta-napoli',
+        externalUrl: 'https://youtu.be/ylw8vDQ77C4?si=2c4zliXuW0nGQUEM',
         body: [
-          'In casa Juventus riflettori su Lloyd Kelly, seguito da Manchester United, Crystal Palace e Sunderland (clausola intorno ai 40 milioni di euro, ma non imprescindibile).',
-          'Per Edon Zhegrova resta viva l\'attenzione della Lazio di Gattuso, anche se la dirigenza bianconera preferirebbe una cessione all\'estero.'
+          'Non decolla la pista Politano-Besiktas, rimasta ferma nonostante il gradimento tecnico.',
+          'Noa Lang spinge per lasciare Napoli già a gennaio, ma la società al momento non apre alla formula del prestito.'
         ]
       },
       {
         id: 3,
         category: 'Calciomercato',
-        team: 'Cagliari',
-        time: '11:40',
-        title: 'Cagliari: Mina, Nzola e Kevin Carlos in uscita, Okoli idea per la difesa',
-        summary: 'Mercato movimentato in Sardegna tra cessioni e possibili innesti dietro.',
-        videoId: 'torino-cagliari',
+        team: 'Bologna',
+        time: '21:47',
+        title: 'Bologna: Martin Vitik in prestito al Borussia Mönchengladbach',
+        summary: 'Partenza immediata per il difensore dal club rossoblù verso la Bundesliga.',
+        videoId: 'fiorentina-bologna',
         body: [
-          'Yerry Mina e M\'Bala Nzola sono fuori dal progetto tecnico del Cagliari, mentre proseguono i contatti con il Nizza per trovare una soluzione a Kevin Carlos.',
-          'Per la difesa si monitora Caleb Okoli (Leicester), seguito anche da Genoa, Parma e Panathinaikos.'
+          'Martin Vitik lascia subito il Bologna e si trasferisce in prestito al Borussia Mönchengladbach.'
         ]
       },
       {
-        id: 4,
-        category: 'Serie A',
-        team: 'Lazio',
-        time: '10:30',
-        title: 'Verso la 17ª giornata: si riparte sabato 2 gennaio con Cagliari-Genoa, domenica Bologna-Juventus',
-        summary: 'Programma completo delle 10 partite del turno in arrivo dopo la sosta.',
-        videoId: 'frosinone-lazio',
+        id: 2,
+        category: 'Calciomercato',
+        team: 'Inter',
+        time: '21:11',
+        title: 'Rinnovo Çalhanoğlu: l\'Inter avanza, Stipić frena sull\'accordo definitivo',
+        summary: 'Contatti positivi tra le parti, ma l\'agente chiarisce che non c\'è ancora la chiusura.',
+        videoId: 'lecce-inter',
+        externalUrl: 'https://youtu.be/WtXq3kfwel4?si=L4vb8vQdKzd5r36-',
         body: [
-          'La Serie A torna in campo sabato 2 gennaio alle 12:30 con Cagliari-Genoa, seguita da Torino-Venezia, Fiorentina-Lazio, Roma-Frosinone e Monza-Milan.',
-          'Domenica 3 gennaio chiusura con Inter-Sassuolo, Como-Lecce, Udinese-Atalanta, Parma-Napoli e Bologna-Juventus.'
+          'Prosegue il dialogo tra l\'Inter e l\'entourage di Hakan Çalhanoğlu per il prolungamento.',
+          'L\'agente Stipić ha precisato che il rapporto è eccellente ma non esistono ancora accordi definitivi.'
+        ]
+      },
+      {
+        id: 5,
+        category: 'Approfondimenti',
+        team: 'Santos',
+        time: '09:30',
+        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
+        summary: 'Il 25enne era in vacanza ad Armação dos Búzios: nell\'incidente in mare morti anche il figlio di 11 mesi, la madre e la tata.',
+        videoId: null,
+        body: [
+          'Il calcio brasiliano è sotto shock per la scomparsa di Diógenes Vinícius da Silva, portiere del Santos di 25 anni, rimasto coinvolto in un grave incidente in mare ad Armação dos Búzios.'
         ]
       }
     ];
 
     const FLASH_NEWS = [
       {
-        time: '15:20',
-        category: 'SERIE A',
-        title: 'Roma: Wesley torna in gruppo',
-        summary: 'Rientro in allenamento con i compagni per l’esterno giallorosso.',
-        bgClass: 'bg-white'
-      },
-      {
-        time: '15:10',
+        time: '11:48',
         category: 'CALCIOMERCATO',
-        title: 'Scatto Cagliari per Vitinha! Prestito oneroso con riscatto a 5-6M',
-        summary: 'Operazione avviata col Genoa per provare a chiudere l’attaccante.',
-        bgClass: 'bg-violet-50/70'
+        title: 'Ultim\'ora: Dovbyk al Valencia, accordo verbale (500mila € + riscatto a 17M)',
+        summary: 'Ingaggio interamente coperto; si attende l\'esito delle visite mediche.',
+        bgClass: 'bg-white',
+        articleId: 7
       },
       {
-        time: '14:10',
+        time: '11:17',
+        category: 'UFFICIALE',
+        title: 'Vitinha al Cagliari dal Genoa: prestito con riscatto/obbligo a 5,5M',
+        summary: 'Confermata l\'operazione in Sardegna.',
+        bgClass: 'bg-violet-50/70',
+        articleId: 1
+      },
+      {
+        time: '00:54',
         category: 'CALCIOMERCATO',
-        title: 'Calciomercato LIVE: visite per Lucca al Genoa e André al Napoli, Parma su Vitinha e Chiesa proposto alla Roma',
-        summary: '',
-        bgClass: 'bg-white'
+        title: 'Politano-Besiktas fermo; Noa Lang spinge per andare via, Napoli no al prestito',
+        summary: 'Aggiornamenti sulle corsie offensive.',
+        bgClass: 'bg-white',
+        articleId: 4
       },
       {
-        time: '13:45',
+        time: '21:47',
+        category: 'CALCIOMERCATO',
+        title: 'Bologna: Martin Vitik in prestito al Borussia Mönchengladbach',
+        summary: 'Trasferimento immediato in Germania.',
+        bgClass: 'bg-violet-50/70',
+        articleId: 3
+      },
+      {
+        time: '21:11',
+        category: 'CALCIOMERCATO',
+        title: 'Inter, rinnovo Çalhanoğlu: Stipić chiarisce che non ci sono accordi definitivi',
+        summary: 'Resta aperta la trattativa tra le parti.',
+        bgClass: 'bg-white',
+        articleId: 2
+      },
+      {
+        time: '09:30',
         category: 'APPROFONDIMENTI',
-        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
+        title: 'Tragedia in Brasile: scomparso il portiere del Santos Diógenes Vinícius',
         summary: '',
-        bgClass: 'bg-violet-50/70'
-      },
-      {
-        time: '12:50',
-        category: 'CALCIOMERCATO',
-        title: 'Juventus: tre club di Premier League su Kelly, Zhegrova nel mirino della Lazio',
-        summary: '',
-        bgClass: 'bg-white'
-      },
-      {
-        time: '11:40',
-        category: 'CALCIOMERCATO',
-        title: 'Cagliari: Mina, Nzola e Kevin Carlos in uscita, Okoli idea per la difesa',
-        summary: '',
-        bgClass: 'bg-violet-50/70'
+        bgClass: 'bg-violet-50/70',
+        articleId: 5
       }
     ];
 
@@ -511,10 +522,39 @@
     let activeCategory = 'Tutte';
     let activeTeam = null;
 
+    function updateNavActive() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = !activeTeam && btn.dataset.nav === activeCategory;
+        btn.className = isActive
+          ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
+          : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      activeTeam = null;
+      renderTeamBar();
+      updateNavActive();
+      if (cat === 'Highlights') {
+        openVideoModal('frosinone-lazio');
+      }
+    }
+
+    function setTeam(team) {
+      activeTeam = activeTeam === team ? null : team;
+      renderTeamBar();
+      updateNavActive();
+      const match = MATCHES.find(m => m.home === team || m.away === team);
+      if (match && activeTeam) {
+        openVideoModal(match.id);
+      }
+    }
+
     function renderTeamBar() {
       const el = document.getElementById('team-bar');
       el.innerHTML = TEAMS.map(t => `
-        <button onclick="setTeam('${t}')" class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
+        <button type="button" onclick="setTeam('${t}')" class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
           activeTeam === t
             ? 'bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500 text-white font-bold'
             : 'hover:bg-white/10 text-slate-300'
@@ -554,7 +594,8 @@
       if (!container) return;
 
       container.innerHTML = FLASH_NEWS.map(item => `
-        <article class="px-5 py-4 flex items-start gap-4 ${item.bgClass} hover:bg-violet-100/60 transition-colors">
+        <article class="px-5 py-4 flex items-start gap-4 ${item.bgClass} hover:bg-violet-100/60 transition-colors border-b border-slate-100 ${item.articleId != null ? 'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-violet-600' : ''}"
+          ${item.articleId != null ? `role="button" tabindex="0" onclick="openArticleModal(${item.articleId})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticleModal(${item.articleId})}"` : ''}>
           <span class="shrink-0 px-2.5 py-1 rounded-lg bg-violet-100 text-violet-700 font-extrabold text-xs tabular-nums">
             ${item.time}
           </span>
@@ -571,17 +612,15 @@
       `).join('');
     }
 
-    function renderFilterPills() {}
-
-    function renderNewsGrid() {}
-
     function renderStandings() {
-      document.getElementById('standings-body').innerHTML = STANDINGS_16.map(r => `
-        <tr class="hover:bg-indigo-50/60 transition">
-          <td class="py-2 font-bold ${r.pos <= 4 ? 'text-royal' : 'text-violet-600'}">${r.pos}</td>
-          <td class="py-2 font-semibold text-slate-800">${r.team}</td>
-          <td class="py-2 text-center text-slate-500">${r.g}</td>
-          <td class="py-2 text-right font-display font-extrabold text-royalDeep">${r.pt}</td>
+      const el = document.getElementById('standings-body');
+      if (!el) return;
+      el.innerHTML = STANDINGS_16.map(row => `
+        <tr class="hover:bg-violet-50/60">
+          <td class="py-2 font-bold text-royal">${row.pos}</td>
+          <td class="py-2 font-semibold text-slate-800">${row.team}</td>
+          <td class="py-2 text-center text-slate-500">${row.g}</td>
+          <td class="py-2 text-right font-extrabold text-slate-900">${row.pt}</td>
         </tr>
       `).join('');
     }
@@ -589,96 +628,78 @@
     function renderFullRound17() {
       const el = document.getElementById('full-round-17-list');
       if (!el) return;
-      el.innerHTML = FULL_ROUND_17.map((item, idx) => `
-        <li class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-indigo-50/60 transition">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-[10px] font-extrabold text-violet-600 w-4">${idx + 1}</span>
-            <span class="font-semibold text-slate-800 truncate">${item.match}</span>
-          </div>
-          <span class="text-[11px] text-slate-500 shrink-0">${item.slot}</span>
+      el.innerHTML = FULL_ROUND_17.map(item => `
+        <li class="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-violet-50/60">
+          <span class="font-semibold text-slate-800">${item.match}</span>
+          <span class="text-[11px] font-medium text-violet-700 shrink-0">${item.slot}</span>
         </li>
       `).join('');
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.nav === cat;
-        btn.className = isActive
-          ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
-          : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
-      });
-    }
-
-    function setTeam(team) {
-      activeTeam = activeTeam === team ? null : team;
-      renderTeamBar();
-    }
-
-    function resetFilters(e) {
-      if (e) e.preventDefault();
-      activeCategory = 'Tutte';
-      activeTeam = null;
-      renderTeamBar();
-      setCategory('Tutte');
-    }
-
     function openVideoModal(matchId) {
-      const m = MATCHES.find(x => x.id === matchId);
-      if (!m) return;
-      document.getElementById('vm-meta').textContent = `${m.channel} • ${m.date} • Highlights Ufficiali`;
-      document.getElementById('vm-title').textContent = `${m.home} - ${m.away} (${m.score})`;
-      document.getElementById('vm-desc').textContent = m.desc;
-      document.getElementById('vm-yt-link').href = `https://www.youtube.com/watch?v=${m.ytId}`;
-      document.getElementById('vm-iframe').src = `https://www.youtube.com/embed/${m.ytId}?autoplay=1&rel=0`;
+      const match = MATCHES.find(m => m.id === matchId) || MATCHES[0];
+      const modal = document.getElementById('video-modal');
+      document.getElementById('vm-meta').textContent = `${match.channel} • ${match.date} • Finale ${match.score}`;
+      document.getElementById('vm-title').textContent = `${match.home} - ${match.away}`;
+      document.getElementById('vm-desc').textContent = match.desc;
+      document.getElementById('vm-yt-link').href = `https://www.youtube.com/watch?v=${match.ytId}`;
+      document.getElementById('vm-iframe').src = `https://www.youtube.com/embed/${match.ytId}?autoplay=1&rel=0`;
 
-      document.getElementById('vm-switcher').innerHTML = MATCHES.map(item => `
-        <button onclick="openVideoModal('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition ${
-          item.id === matchId ? 'btn-video-gradient text-white shadow' : 'bg-white/10 hover:bg-white/20 text-blue-100'
-        }">${item.home}-${item.away} ${item.score}</button>
+      const switcher = document.getElementById('vm-switcher');
+      switcher.innerHTML = MATCHES.map(m => `
+        <button type="button" onclick="openVideoModal('${m.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          m.id === match.id ? 'bg-fuchsia-500 text-white' : 'bg-white/10 hover:bg-white/20 text-blue-100'
+        }">
+          ${m.home} - ${m.away} (${m.score})
+        </button>
       `).join('');
 
-      const modal = document.getElementById('video-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeVideoModal() {
-      document.getElementById('vm-iframe').src = '';
       const modal = document.getElementById('video-modal');
+      document.getElementById('vm-iframe').src = '';
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function openArticleModal(id) {
-      const a = ARTICLES.find(x => x.id === id);
-      if (!a) return;
-      document.getElementById('am-cat').textContent = a.category;
-      document.getElementById('am-title').textContent = a.title;
-      document.getElementById('am-meta').textContent = `Redazione Highlights e Notizie • ${a.time}`;
-      document.getElementById('am-body').innerHTML = a.body.map(p => `<p>${p}</p>`).join('');
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find(a => a.id === articleId);
+      if (!article) return;
+      const modal = document.getElementById('article-modal');
+      document.getElementById('am-cat').textContent = `${article.category} • ${article.team}`;
+      document.getElementById('am-title').textContent = article.title;
+      document.getElementById('am-meta').textContent = `Aggiornato oggi alle ${article.time} • Highlights e Notizie`;
+      document.getElementById('am-body').innerHTML = article.body.map(p => `<p>${p}</p>`).join('');
 
       const cta = document.getElementById('am-video-cta');
-      const videoButton = document.getElementById('am-video-btn');
-      const externalLink = document.getElementById('am-external-link');
-      if (a.videoId) {
-        cta.classList.remove('hidden');
-        videoButton.classList.remove('hidden');
-        externalLink.classList.add('hidden');
-        videoButton.onclick = () => {
+      const btn = document.getElementById('am-video-btn');
+      const extLink = document.getElementById('am-external-link');
+      let hasCta = false;
+
+      if (article.videoId) {
+        btn.classList.remove('hidden');
+        btn.onclick = () => {
           closeArticleModal();
-          openVideoModal(a.videoId);
+          openVideoModal(article.videoId);
         };
-      } else if (a.externalUrl) {
-        cta.classList.remove('hidden');
-        videoButton.classList.add('hidden');
-        externalLink.href = a.externalUrl;
-        externalLink.classList.remove('hidden');
+        hasCta = true;
       } else {
-        cta.classList.add('hidden');
+        btn.classList.add('hidden');
       }
 
-      const modal = document.getElementById('article-modal');
+      if (article.externalUrl) {
+        extLink.href = article.externalUrl;
+        extLink.classList.remove('hidden');
+        hasCta = true;
+      } else {
+        extLink.classList.add('hidden');
+      }
+
+      cta.classList.toggle('hidden', !hasCta);
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -689,6 +710,12 @@
       modal.classList.remove('flex');
     }
 
+    document.getElementById('video-modal').addEventListener('click', e => {
+      if (e.target.id === 'video-modal') closeVideoModal();
+    });
+    document.getElementById('article-modal').addEventListener('click', e => {
+      if (e.target.id === 'article-modal') closeArticleModal();
+    });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeVideoModal();
@@ -697,6 +724,7 @@
     });
 
     renderTeamBar();
+    updateNavActive();
     renderResultsTicker();
     renderFlashNews();
     renderStandings();
@@ -704,4 +732,3 @@
   </script>
 </body>
 </html>
-        return
