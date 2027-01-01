@@ -148,13 +148,13 @@
         </div>
       </div>
 
-      <!-- Menu Navigazione -->
+      <!-- Menu Navigazione (Calciomercato + Serie A uniti) -->
       <nav class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-2 overflow-x-auto no-scrollbar text-sm font-medium">
         <button type="button" onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
-        <button type="button" onclick="setCategory('Calciomercato')" data-nav="Calciomercato" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Calciomercato</button>
-        <button type="button" onclick="setCategory('Serie A')" data-nav="Serie A" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Serie A</button>
+        <button type="button" onclick="setCategory('MercatoSerieA')" data-nav="MercatoSerieA" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Mercato &amp; Serie A</button>
         <button type="button" onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
         <button type="button" onclick="setCategory('Approfondimenti')" data-nav="Approfondimenti" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Approfondimenti</button>
+        <a href="#standings-section" class="px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Classifica</a>
         <button type="button" onclick="openVideoModal('frosinone-lazio')" class="ml-auto px-3.5 py-1.5 rounded-lg bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white font-semibold shrink-0 flex items-center gap-1.5 shadow transition">
           <span>▶</span> Highlights 16ª
         </button>
@@ -194,7 +194,7 @@
           </svg>
           <div class="relative z-10 flex items-center justify-between">
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
-              Mercato Invernale • Live
+              Mercato &amp; Serie A • Live
             </span>
             <button type="button" onclick="openVideoModal('atalanta-napoli')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
@@ -236,7 +236,7 @@
       </aside>
     </section>
 
-    <!-- Sezione Dinamica Filtrata dai Tasti in Alto (Calciomercato / Serie A / Highlights / Approfondimenti / Squadra) -->
+    <!-- Sezione Dinamica Filtrata dai Tasti in Alto -->
     <section id="category-content-section" class="mb-8 hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2.5">
@@ -253,23 +253,24 @@
       <div id="category-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Sezione Classifica + Calendario Completo 17ª -->
-    <div id="bottom-widgets" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <aside class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Classifica -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+    <!-- Sezione Classifica Completa + Calendario Completo 17ª -->
+    <div id="standings-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Classifica Completa Serie A (20 squadre) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div class="brand-gradient-soft px-4 py-3 text-white flex items-center justify-between">
-            <h3 class="font-display font-bold text-sm uppercase tracking-wider">Zona Alta Serie A</h3>
-            <span class="text-[11px] opacity-90">Top 8 • 16ª</span>
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider">Classifica Serie A • Completa</h3>
+            <span class="text-[11px] opacity-90">20/20 Squadre • 16ª</span>
           </div>
-          <div class="p-3">
+          <div class="p-3 overflow-x-auto">
             <table class="w-full text-xs">
               <thead>
                 <tr class="text-slate-400 border-b border-slate-100 text-left">
-                  <th class="py-1.5">#</th>
+                  <th class="py-1.5 w-8">#</th>
                   <th class="py-1.5">Squadra</th>
                   <th class="py-1.5 text-center">G</th>
                   <th class="py-1.5 text-right">PT</th>
+                  <th class="py-1.5 text-right hidden sm:table-cell">Zona</th>
                 </tr>
               </thead>
               <tbody id="standings-body" class="divide-y divide-slate-100 font-medium"></tbody>
@@ -278,7 +279,7 @@
         </div>
 
         <!-- Calendario Completo 17ª Giornata -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div class="brand-gradient-soft px-4 py-3 text-white flex items-center justify-between">
             <h3 class="font-display font-bold text-sm uppercase tracking-wider">17ª Giornata • Tutte le Gare</h3>
             <span class="text-[11px] opacity-90">10/10 Match</span>
@@ -644,7 +645,7 @@
     const FLASH_NEWS = [
       {
         time: '14:15',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Parma, definito l\'arrivo di Mattia Zanotti dal Lugano per ~3M più bonus',
         summary: 'Secondo colpo emiliano dopo Zwarts per rinforzare le corsie.',
         bgClass: 'bg-white',
@@ -652,7 +653,7 @@
       },
       {
         time: '14:11',
-        category: 'SERIE A',
+        category: 'MERCATO & SERIE A',
         title: 'Milan, Amorim: "Serve vincere un titolo quest\'anno, il massimo è lo Scudetto"',
         summary: 'Messaggio chiaro per il 2027 in vista della gara col Monza.',
         bgClass: 'bg-violet-50/70',
@@ -660,7 +661,7 @@
       },
       {
         time: '14:09',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'De Bruyne-PSV: rilancio a 4 milioni più bonus, lavori in corso col Napoli',
         summary: 'Olandesi in pressing per chiudere subito l\'operazione.',
         bgClass: 'bg-white',
@@ -668,7 +669,7 @@
       },
       {
         time: '13:20',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Parma, colpo a sorpresa: preso Joël Zwarts dal CSKA Sofia, visite nel weekend',
         summary: 'Confermato l\'arrivo dell\'attaccante olandese per il reparto offensivo.',
         bgClass: 'bg-violet-50/70',
@@ -676,7 +677,7 @@
       },
       {
         time: '13:10',
-        category: 'SERIE A',
+        category: 'MERCATO & SERIE A',
         title: 'Lazio, Gattuso: "Voglio che rimangano tutti, il club me l\'ha promesso"',
         summary: 'Priorità agli equilibri; eventuali innesti solo giovani in caso di uscite.',
         bgClass: 'bg-white',
@@ -684,7 +685,7 @@
       },
       {
         time: '12:57',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Hull City, Jakirović su Robinio Vaz: "Sparito dal 19 dicembre", rientro alla Roma',
         summary: 'Fuori dai piani in Inghilterra; i giallorossi valuteranno una nuova strada.',
         bgClass: 'bg-violet-50/70',
@@ -692,7 +693,7 @@
       },
       {
         time: '12:55',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Lukaku, nessun accordo col Celta Vigo: sogna il ritorno in Italia',
         summary: 'Zahavi smentisce l\'intesa; BigRom lascia il Fenerbahçe (812\' e 2 gol) e valuta proposte.',
         bgClass: 'bg-white',
@@ -700,7 +701,7 @@
       },
       {
         time: '12:50',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Roma, nuovi contatti per Garnacho: il Chelsea apre al prestito',
         summary: 'L\'Aston Villa lo libera; i giallorossi accelerano per l\'esterno argentino.',
         bgClass: 'bg-violet-50/70',
@@ -708,7 +709,7 @@
       },
       {
         time: '12:25',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Roma, dopo Malen imminente anche il rinnovo di Gollini fino al 2029',
         summary: 'Intesa in via di definizione per il prolungamento del portiere fino a giugno 2029.',
         bgClass: 'bg-white',
@@ -724,7 +725,7 @@
       },
       {
         time: '02:30',
-        category: 'CALCIOMERCATO',
+        category: 'MERCATO & SERIE A',
         title: 'Yildiz-PSG: contatti vivi ma nessun accordo, la Juve resta sui 120M',
         summary: 'Manca ancora una proposta scritta convincente per i bianconeri.',
         bgClass: 'bg-white',
@@ -740,15 +741,27 @@
       }
     ];
 
-    const STANDINGS_16 = [
-      { pos: 1, team: 'Lazio', g: 16, pt: 42 },
-      { pos: 2, team: 'Inter', g: 16, pt: 37 },
-      { pos: 3, team: 'Milan', g: 16, pt: 35 },
-      { pos: 4, team: 'Roma', g: 16, pt: 33 },
-      { pos: 5, team: 'Como', g: 16, pt: 33 },
-      { pos: 6, team: 'Juventus', g: 16, pt: 27 },
-      { pos: 7, team: 'Frosinone', g: 16, pt: 27 },
-      { pos: 8, team: 'Bologna', g: 16, pt: 25 }
+    const STANDINGS_SERIE_A = [
+      { pos: 1, team: 'Lazio', g: 16, pt: 42, zone: 'UCL' },
+      { pos: 2, team: 'Inter', g: 16, pt: 37, zone: 'UCL' },
+      { pos: 3, team: 'Milan', g: 16, pt: 35, zone: 'UCL' },
+      { pos: 4, team: 'Roma', g: 16, pt: 33, zone: 'UCL' },
+      { pos: 5, team: 'Como', g: 16, pt: 33, zone: 'UEL' },
+      { pos: 6, team: 'Juventus', g: 16, pt: 27, zone: 'UECL' },
+      { pos: 7, team: 'Frosinone', g: 16, pt: 27, zone: '' },
+      { pos: 8, team: 'Bologna', g: 16, pt: 25, zone: '' },
+      { pos: 9, team: 'Napoli', g: 16, pt: 24, zone: '' },
+      { pos: 10, team: 'Atalanta', g: 16, pt: 23, zone: '' },
+      { pos: 11, team: 'Monza', g: 16, pt: 21, zone: '' },
+      { pos: 12, team: 'Udinese', g: 16, pt: 20, zone: '' },
+      { pos: 13, team: 'Torino', g: 16, pt: 19, zone: '' },
+      { pos: 14, team: 'Fiorentina', g: 16, pt: 18, zone: '' },
+      { pos: 15, team: 'Sassuolo', g: 16, pt: 17, zone: '' },
+      { pos: 16, team: 'Parma', g: 16, pt: 15, zone: '' },
+      { pos: 17, team: 'Cagliari', g: 16, pt: 14, zone: '' },
+      { pos: 18, team: 'Genoa', g: 16, pt: 13, zone: 'RET' },
+      { pos: 19, team: 'Lecce', g: 16, pt: 11, zone: 'RET' },
+      { pos: 20, team: 'Venezia', g: 16, pt: 9, zone: 'RET' }
     ];
 
     const FULL_ROUND_17 = [
@@ -843,7 +856,6 @@
       const grid = document.getElementById('category-grid');
       if (!section || !grid) return;
 
-      // In Home senza filtri mostra Hero + Flash + Classifica/Calendario puliti
       if (activeCategory === 'Tutte' && !activeTeam) {
         section.classList.add('hidden');
         return;
@@ -851,7 +863,6 @@
 
       section.classList.remove('hidden');
 
-      // Se è selezionata la voce "Video Highlights"
       if (activeCategory === 'Highlights' && !activeTeam) {
         titleEl.textContent = 'Video Highlights • 16ª Giornata';
         countEl.textContent = `${MATCHES.length} video`;
@@ -875,13 +886,17 @@
         return;
       }
 
-      // Altrimenti filtra ARTICLES per categoria o squadra
       const filtered = ARTICLES.filter(a => {
         if (activeTeam) return a.team === activeTeam;
+        if (activeCategory === 'MercatoSerieA') {
+          return a.category === 'Calciomercato' || a.category === 'Serie A';
+        }
         return a.category === activeCategory;
       });
 
-      titleEl.textContent = activeTeam ? `Notizie ${activeTeam}` : activeCategory;
+      titleEl.textContent = activeTeam
+        ? `Notizie ${activeTeam}`
+        : (activeCategory === 'MercatoSerieA' ? 'Calciomercato & Serie A' : activeCategory);
       countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'articolo' : 'articoli'}`;
 
       if (filtered.length === 0) {
@@ -996,15 +1011,24 @@
       `).join('');
     }
 
+    function zoneBadge(zone) {
+      if (zone === 'UCL') return '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">UCL</span>';
+      if (zone === 'UEL') return '<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px] font-bold">UEL</span>';
+      if (zone === 'UECL') return '<span class="px-1.5 py-0.5 rounded bg-fuchsia-100 text-fuchsia-800 text-[10px] font-bold">UECL</span>';
+      if (zone === 'RET') return '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">B</span>';
+      return '<span class="text-slate-300 text-[10px]">—</span>';
+    }
+
     function renderStandings() {
       const el = document.getElementById('standings-body');
       if (!el) return;
-      el.innerHTML = STANDINGS_16.map(row => `
+      el.innerHTML = STANDINGS_SERIE_A.map(row => `
         <tr class="hover:bg-violet-50/60">
-          <td class="py-2 font-bold text-royal">${row.pos}</td>
-          <td class="py-2 font-semibold text-slate-800">${row.team}</td>
-          <td class="py-2 text-center text-slate-500">${row.g}</td>
-          <td class="py-2 text-right font-extrabold text-slate-900">${row.pt}</td>
+          <td class="py-1.5 font-bold text-royal">${row.pos}</td>
+          <td class="py-1.5 font-semibold text-slate-800">${row.team}</td>
+          <td class="py-1.5 text-center text-slate-500">${row.g}</td>
+          <td class="py-1.5 text-right font-extrabold text-slate-900">${row.pt}</td>
+          <td class="py-1.5 text-right hidden sm:table-cell">${zoneBadge(row.zone)}</td>
         </tr>
       `).join('');
     }
