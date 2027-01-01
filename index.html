@@ -29,6 +29,18 @@
       }
     };
   </script>
+  <!-- OneSignal Push SDK v16: sostituisci TUO_APP_ID e aggiungi OneSignalSDKWorker.js nella root del repo -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    const ONESIGNAL_APP_ID = 'TUO_APP_ID';
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      if (!ONESIGNAL_APP_ID || ONESIGNAL_APP_ID === 'TUO_APP_ID') return;
+      await OneSignal.init({
+        appId: ONESIGNAL_APP_ID,
+      });
+    });
+  </script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -56,6 +68,16 @@
   </style>
 </head>
 <body id="top" class="antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Toast Notifiche Interne -->
+  <div id="notify-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-[#0D153A] text-white border border-fuchsia-400/50 shadow-2xl px-4 py-3.5 items-start gap-3">
+    <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-fuchsia-400 shrink-0 animate-pulse"></span>
+    <div class="min-w-0 flex-1 text-xs">
+      <p id="notify-toast-title" class="font-display font-extrabold text-fuchsia-200 uppercase tracking-wider"></p>
+      <p id="notify-toast-msg" class="text-blue-100 mt-0.5 leading-relaxed"></p>
+    </div>
+    <button type="button" onclick="hideToast()" class="text-white/70 hover:text-white font-bold text-sm">✕</button>
+  </div>
 
   <!-- Barra Squadre Serie A -->
   <div class="bg-[#080E2A] border-b border-white/10 text-slate-200 text-xs">
@@ -94,9 +116,18 @@
           </div>
         </a>
 
-        <!-- Link Social -->
+        <!-- Link Social + Notifiche -->
         <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="notify-btn"
+              onclick="requestBrowserNotifications()"
+              class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-royalDeep text-xs font-extrabold flex items-center gap-1.5 shadow transition shrink-0"
+            >
+              <span>🔔</span>
+              <span id="notify-btn-label">Attiva Notifiche</span>
+            </button>
             <a
               href="https://whatsapp.com/channel/0029Vb8sFHNId7nIoVzIfw0E"
               target="_blank"
@@ -170,11 +201,11 @@
             </button>
           </div>
           <div class="relative z-10">
-            <h2 onclick="openArticleModal(8)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Milan, niente Araujo: sì al Nottingham Forest. Chiesa segna dopo 11 mesi
+            <h2 onclick="openArticleModal(21)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              Giallo Robinio Vaz all'Hull City, Zwarts al Parma e Gattuso blinda la Lazio
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Aggiornamenti del 31 dicembre: accordo verbale Dovbyk-Valencia, Vitinha al Cagliari a 5,5M e gol di Chiesa che complica gennaio.
+              Aggiornamenti del 1° gennaio 2027: rientro verso la Roma per Vaz, Lukaku sogna l'Italia e Roma su Garnacho.
             </p>
           </div>
         </div>
@@ -182,14 +213,14 @@
           <div class="flex items-center gap-3 text-xs text-slate-600 font-medium">
             <span>Di Redazione Highlights e Notizie</span>
             <span>•</span>
-            <span>Aggiornato 31 dic 2026</span>
+            <span>Aggiornato 1 gen 2027</span>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openArticleModal(8)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+            <button type="button" onclick="openArticleModal(21)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button type="button" onclick="openVideoModal('milan-como')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Milan-Como
+            <button type="button" onclick="openVideoModal('roma-juventus')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Roma-Juventus
             </button>
           </div>
         </div>
@@ -266,7 +297,7 @@
           ▶ Canale YouTube
         </a>
       </div>
-      <p class="text-blue-100/75 text-center md:text-right">© 2026 Highlights e Notizie • Video incorporati dai canali ufficiali YouTube Serie A.</p>
+      <p class="text-blue-100/75 text-center md:text-right">© 2027 Highlights e Notizie • Video incorporati dai canali ufficiali YouTube Serie A.</p>
     </div>
   </footer>
 
@@ -375,7 +406,7 @@
         externalUrl: 'https://youtu.be/dpgvLIIyZHU',
         body: [
           'Caso aperto in Inghilterra per Robinio Vaz: l\'allenatore dell\'Hull City Jakirović ha ammesso di non avere notizie del giocatore dal 19 dicembre.',
-          'La società inglese ha deciso da giorni di chiudere il percorso e l\'attaccante dovrà tornare alla Roma, chiamata a valutare una soluzione alternativa sul mercato [00:03:09].'
+          'La società inglese ha deciso da giorni di chiudere il percorso e l\'attaccante dovrà tornare alla Roma, chiamata a valutare una soluzione alternativa sul mercato.'
         ]
       },
       {
@@ -564,97 +595,6 @@
           'Sfuma la pista Maxi Araujo per il Milan: l\'esterno seguito dai rossoneri ha già detto sì al trasferimento in Premier League al Nottingham Forest.',
           'Il club inglese ha presentato un\'offerta da 48 milioni di euro, mentre lo Sporting ne chiede almeno 50 per chiudere definitivamente l\'operazione.'
         ]
-      },
-      {
-        id: 9,
-        category: 'Calciomercato',
-        team: 'Roma',
-        time: '12:55',
-        title: 'Chiesa, un gol che complica tutto? Segna dopo 11 mesi ma a gennaio rischia di restare prigioniero',
-        summary: 'Chiesa segna al primo pallone toccato dopo 11 mesi, ma resta fuori lista Champions e con soli 30 minuti in Premier: il gol complica gennaio.',
-        videoId: 'roma-juventus',
-        body: [
-          'Federico Chiesa torna al gol al primo pallone toccato dopo 11 mesi di attesa, ma la rete potrebbe paradossalmente complicare il suo mercato di gennaio.',
-          'Nonostante sia fuori dalla lista Champions e abbia accumulato appena 30 minuti in Premier League, l\'attaccante rischia ora di restare bloccato.'
-        ]
-      },
-      {
-        id: 7,
-        category: 'Calciomercato',
-        team: 'Roma',
-        time: '11:48',
-        title: 'Ultim\'ora: accordo verbale per Artem Dovbyk al Valencia, visite decisive',
-        summary: 'Ingaggio interamente coperto, 500mila euro alla Roma e diritto di riscatto non obbligatorio a 17 milioni.',
-        videoId: 'roma-juventus',
-        body: [
-          'È arrivato l\'accordo verbale per il trasferimento di Artem Dovbyk al Valencia: il club spagnolo coprirà l\'intero ingaggio e verserà 500mila euro alla Roma.',
-          'Nell\'intesa è previsto anche un diritto di riscatto non obbligatorio fissato a 17 milioni di euro; restano da completare le visite mediche.'
-        ]
-      },
-      {
-        id: 1,
-        category: 'Calciomercato',
-        team: 'Cagliari',
-        time: '11:17',
-        title: 'Vitinha al Cagliari: prestito con riscatto che può diventare obbligo a 5,5 milioni',
-        summary: 'Operazione chiusa con il Genoa per l\'attaccante, oltre all\'ufficialità di Lucca al Grifone e al rinnovo di Hermoso.',
-        videoId: 'genoa-udinese',
-        body: [
-          'Vitinha passa al Cagliari dal Genoa in prestito con diritto di riscatto che può trasformarsi in obbligo a 5,5 milioni di euro.',
-          'Restano caldi anche gli altri dossier: Lorenzo Lucca è ufficiale al Genoa, Mario Hermoso ha rinnovato con la Roma fino al 2028 e Wesley è tornato in gruppo.'
-        ]
-      },
-      {
-        id: 4,
-        category: 'Calciomercato',
-        team: 'Napoli',
-        time: '00:54',
-        title: 'Mercato Napoli: frena Politano-Besiktas, Noa Lang spinge per partire a gennaio',
-        summary: 'L\'operazione per l\'esterno non decolla; il club azzurro ad oggi non apre al prestito per Noa Lang.',
-        videoId: 'atalanta-napoli',
-        externalUrl: 'https://youtu.be/ylw8vDQ77C4?si=2c4zliXuW0nGQUEM',
-        body: [
-          'Non decolla la pista Politano-Besiktas, rimasta ferma nonostante il gradimento tecnico.',
-          'Noa Lang spinge per lasciare Napoli già a gennaio, ma la società al momento non apre alla formula del prestito.'
-        ]
-      },
-      {
-        id: 3,
-        category: 'Calciomercato',
-        team: 'Bologna',
-        time: '21:47',
-        title: 'Bologna: Martin Vitik in prestito al Borussia Mönchengladbach',
-        summary: 'Partenza immediata per il difensore dal club rossoblù verso la Bundesliga.',
-        videoId: 'fiorentina-bologna',
-        body: [
-          'Martin Vitik lascia subito il Bologna e si trasferisce in prestito al Borussia Mönchengladbach.'
-        ]
-      },
-      {
-        id: 2,
-        category: 'Calciomercato',
-        team: 'Inter',
-        time: '21:11',
-        title: 'Rinnovo Çalhanoğlu: l\'Inter avanza, Stipić frena sull\'accordo definitivo',
-        summary: 'Contatti positivi tra le parti, ma l\'agente chiarisce che non c\'è ancora la chiusura.',
-        videoId: 'lecce-inter',
-        externalUrl: 'https://youtu.be/WtXq3kfwel4?si=L4vb8vQdKzd5r36-',
-        body: [
-          'Prosegue il dialogo tra l\'Inter e l\'entourage di Hakan Çalhanoğlu per il prolungamento.',
-          'L\'agente Stipić ha precisato che il rapporto è eccellente ma non esistono ancora accordi definitivi.'
-        ]
-      },
-      {
-        id: 5,
-        category: 'Approfondimenti',
-        team: 'Santos',
-        time: '09:30',
-        title: 'Tragedia in Brasile: ritrovato senza vita il portiere del Santos Diógenes Vinícius da Silva',
-        summary: 'Il 25enne era in vacanza ad Armação dos Búzios: nell\'incidente in mare morti anche il figlio di 11 mesi, la madre e la tata.',
-        videoId: null,
-        body: [
-          'Il calcio brasiliano è sotto shock per la scomparsa di Diógenes Vinícius da Silva, portiere del Santos di 25 anni, rimasto coinvolto in un grave incidente in mare ad Armação dos Búzios.'
-        ]
       }
     ];
 
@@ -662,178 +602,74 @@
       {
         time: '13:20',
         category: 'CALCIOMERCATO',
-        title: 'Colpo Parma a sorpresa: preso Joël Zwarts dal CSKA Sofia',
-        summary: 'Visite mediche in programma nel weekend prima della firma.',
-        bgClass: 'bg-violet-50/70',
+        title: 'Parma, colpo a sorpresa: preso Joël Zwarts dal CSKA Sofia, visite nel weekend',
+        summary: 'Confermato l\'arrivo dell\'attaccante olandese per il reparto offensivo.',
+        bgClass: 'bg-white',
         articleId: 23
       },
       {
         time: '13:10',
-        category: 'CALCIOMERCATO',
-        title: 'Lazio, Gattuso blindato: "Voglio che rimangano tutti"',
-        summary: 'Solo uscite compensate da giovani profili in prospettiva.',
-        bgClass: 'bg-white',
+        category: 'SERIE A',
+        title: 'Lazio, Gattuso: "Voglio che rimangano tutti, il club me l\'ha promesso"',
+        summary: 'Priorità agli equilibri; eventuali innesti solo giovani in caso di uscite.',
+        bgClass: 'bg-violet-50/70',
         articleId: 22
       },
       {
         time: '12:57',
         category: 'CALCIOMERCATO',
-        title: 'Hull City su Robinio Vaz: "Non sappiamo dove sia dal 19 dicembre"',
-        summary: 'Il giocatore dovrà rientrare alla Roma per trovare una nuova sistemazione.',
-        bgClass: 'bg-violet-50/70',
+        title: 'Hull City, Jakirović su Robinio Vaz: "Sparito dal 19 dicembre", rientro alla Roma',
+        summary: 'Fuori dai piani in Inghilterra; i giallorossi valuteranno una nuova strada.',
+        bgClass: 'bg-white',
         articleId: 21
       },
       {
         time: '12:55',
         category: 'CALCIOMERCATO',
-        title: 'Lukaku, nessun accordo con il Celta Vigo: sogna il ritorno in Italia',
-        summary: 'BigRom lascerà il Fenerbahçe e considera il Napoli tra le opzioni.',
+        title: 'Lukaku, nessun accordo col Celta Vigo: sogna il ritorno in Italia',
+        summary: 'Zahavi smentisce l\'intesa; BigRom lascia il Fenerbahçe (812\' e 2 gol) e valuta proposte.',
         bgClass: 'bg-violet-50/70',
         articleId: 19
       },
       {
         time: '12:50',
         category: 'CALCIOMERCATO',
-        title: 'Roma, nuovi contatti per Garnacho: i giallorossi accelerano',
-        summary: 'Aston Villa pronto a cederlo e Chelsea aperto al prestito.',
+        title: 'Roma, nuovi contatti per Garnacho: il Chelsea apre al prestito',
+        summary: 'L\'Aston Villa lo libera; i giallorossi accelerano per l\'esterno argentino.',
         bgClass: 'bg-white',
         articleId: 20
       },
       {
         time: '12:25',
         category: 'CALCIOMERCATO',
-        title: 'Roma, in arrivo il rinnovo di Gollini fino al 2029',
-        summary: 'Intesa in via di definizione con il portiere giallorosso.',
+        title: 'Roma, dopo Malen imminente anche il rinnovo di Gollini fino al 2029',
+        summary: 'Intesa in via di definizione per il prolungamento del portiere fino a giugno 2029.',
         bgClass: 'bg-violet-50/70',
         articleId: 18
       },
       {
         time: '18:47',
-        category: 'CALCIOMERCATO',
-        title: 'Real Madrid: operazione Endrick, stop di circa 4 mesi',
-        summary: 'Frattura del primo metatarso: mercato del Milan frenato.',
-        bgClass: 'bg-violet-50/70',
+        category: 'INFORTUNI',
+        title: 'Real Madrid, ufficiale: Endrick si opera al piede, out circa 4 mesi',
+        summary: 'Frattura al metatarso sinistro: salta l\'ipotesi mercato legata al Milan.',
+        bgClass: 'bg-white',
         articleId: 15
       },
       {
         time: '02:30',
         category: 'CALCIOMERCATO',
-        title: 'Juventus, PSG su Yildiz: muro bianconero a 120 milioni',
-        summary: 'Contatti con l\'entourage, nessuna proposta scritta.',
-        bgClass: 'bg-white',
+        title: 'Yildiz-PSG: contatti vivi ma nessun accordo, la Juve resta sui 120M',
+        summary: 'Manca ancora una proposta scritta convincente per i bianconeri.',
+        bgClass: 'bg-violet-50/70',
         articleId: 16
-      },
-      {
-        time: '02:28',
-        category: 'CALCIOMERCATO',
-        title: 'Parma, il nome nuovo è Joël Zwarts del CSKA Sofia',
-        summary: 'Il centravanti olandese è monitorato per gennaio.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 17
-      },
-      {
-        time: '16:52',
-        category: 'CALCIOMERCATO',
-        title: 'Napoli su Baroni del Talleres: operazione da circa 15 milioni',
-        summary: 'Il trequartista argentino classe 2009 è nel mirino azzurro.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 13
-      },
-      {
-        time: '14:32',
-        category: 'CALCIOMERCATO',
-        title: 'Genoa, Frendrup può partire: sondaggio dell\'Olympiacos e interesse del Bologna',
-        summary: 'Il centrocampista danese è entrato nel mercato di gennaio.',
-        bgClass: 'bg-white',
-        articleId: 14
-      },
-      {
-        time: '13:14',
-        category: 'CALCIOMERCATO',
-        title: 'Gündoğan alla Modrić per Juventus e Napoli',
-        summary: 'Il centrocampista del Galatasaray è in scadenza e piace alla Serie A.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 12
       },
       {
         time: '16:37',
         category: 'UFFICIALE',
-        title: 'André è del Napoli: maglia ufficiale numero 49',
-        summary: 'Operazione confermata dal club azzurro.',
-        bgClass: 'bg-violet-50/70',
+        title: 'UFFICIALE: André è del Napoli! Vestirà la maglia numero 49',
+        summary: 'Operazione confermata dal club azzurro: nuovo rinforzo per la rosa.',
+        bgClass: 'bg-white',
         articleId: 11
-      },
-      {
-        time: '13:30',
-        category: 'CALCIOMERCATO',
-        title: 'Roma, accordo verbale per il rinnovo di Malen: stipendio fino a 4,5-5M',
-        summary: 'Intesa con gli agenti dopo il riscatto estivo: il club lo blinda dalla Premier.',
-        bgClass: 'bg-white',
-        articleId: 10
-      },
-      {
-        time: '13:05',
-        category: 'CALCIOMERCATO',
-        title: 'Milan, niente Maxi Araujo: ha già detto sì al Nottingham Forest',
-        summary: 'Offerta da 48 milioni, lo Sporting ne chiede almeno 50.',
-        bgClass: 'bg-white',
-        articleId: 8
-      },
-      {
-        time: '12:55',
-        category: 'CALCIOMERCATO',
-        title: 'Chiesa segna dopo 11 mesi, ma a gennaio rischia di restare bloccato',
-        summary: 'Fuori lista Champions e soli 30 minuti in Premier: il gol complica l\'uscita.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 9
-      },
-      {
-        time: '11:48',
-        category: 'CALCIOMERCATO',
-        title: 'Ultim\'ora: Dovbyk al Valencia, accordo verbale (500mila € + riscatto a 17M)',
-        summary: 'Ingaggio interamente coperto; si attende l\'esito delle visite mediche.',
-        bgClass: 'bg-white',
-        articleId: 7
-      },
-      {
-        time: '11:17',
-        category: 'UFFICIALE',
-        title: 'Vitinha al Cagliari dal Genoa: prestito con riscatto/obbligo a 5,5M',
-        summary: 'Confermata l\'operazione in Sardegna.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 1
-      },
-      {
-        time: '00:54',
-        category: 'CALCIOMERCATO',
-        title: 'Politano-Besiktas fermo; Noa Lang spinge per andare via, Napoli no al prestito',
-        summary: 'Aggiornamenti sulle corsie offensive.',
-        bgClass: 'bg-white',
-        articleId: 4
-      },
-      {
-        time: '21:47',
-        category: 'CALCIOMERCATO',
-        title: 'Bologna: Martin Vitik in prestito al Borussia Mönchengladbach',
-        summary: 'Trasferimento immediato in Germania.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 3
-      },
-      {
-        time: '21:11',
-        category: 'CALCIOMERCATO',
-        title: 'Inter, rinnovo Çalhanoğlu: Stipić chiarisce che non ci sono accordi definitivi',
-        summary: 'Resta aperta la trattativa tra le parti.',
-        bgClass: 'bg-white',
-        articleId: 2
-      },
-      {
-        time: '09:30',
-        category: 'APPROFONDIMENTI',
-        title: 'Tragedia in Brasile: scomparso il portiere del Santos Diógenes Vinícius',
-        summary: '',
-        bgClass: 'bg-violet-50/70',
-        articleId: 5
       }
     ];
 
@@ -863,6 +699,66 @@
 
     let activeCategory = 'Tutte';
     let activeTeam = null;
+    let toastTimer = null;
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('notify-toast');
+      document.getElementById('notify-toast-title').textContent = title;
+      document.getElementById('notify-toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 5500);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('notify-toast');
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+
+    function syncNotifyButton() {
+      const label = document.getElementById('notify-btn-label');
+      if (!label) return;
+      if (!('Notification' in window)) {
+        label.textContent = 'Avvisi Attivi';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        label.textContent = 'Notifiche OK';
+      } else if (Notification.permission === 'denied') {
+        label.textContent = 'Bloccate';
+      } else {
+        label.textContent = 'Attiva Notifiche';
+      }
+    }
+
+    async function requestBrowserNotifications() {
+      const latest = FLASH_NEWS[0];
+      if (!('Notification' in window)) {
+        showToast('Avviso Live', latest ? latest.title : 'Notifiche interne attive.');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        new Notification('Highlights e Notizie', {
+          body: latest ? latest.title : 'Notifiche già attive.',
+          icon: 'image_ae80c0.png'
+        });
+        showToast('Notifiche attive', 'Ti abbiamo inviato una notifica di prova.');
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      syncNotifyButton();
+      if (permission === 'granted') {
+        new Notification('Highlights e Notizie', {
+          body: latest ? latest.title : 'Riceverai gli aggiornamenti di Serie A e mercato.',
+          icon: 'image_ae80c0.png'
+        });
+        showToast('Notifiche abilitate', 'Riceverai gli avvisi quando la pagina è aperta.');
+      } else {
+        showToast('Permesso non concesso', 'Puoi comunque seguire le ultim\'ore sul canale WhatsApp.');
+      }
+    }
 
     function updateNavActive() {
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1062,9 +958,11 @@
       if (e.key === 'Escape') {
         closeVideoModal();
         closeArticleModal();
+        hideToast();
       }
     });
 
+    syncNotifyButton();
     renderTeamBar();
     updateNavActive();
     renderResultsTicker();
