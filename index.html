@@ -116,8 +116,29 @@
           </div>
         </a>
 
-        <!-- Link Social + Notifiche -->
+        <!-- Barra di ricerca + Link Social + Notifiche -->
         <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              id="search-input"
+              type="search"
+              value=""
+              oninput="handleSearch(this.value)"
+              placeholder="Cerca lettera, squadra, notizia..."
+              aria-label="Cerca lettera, squadra, notizia o video"
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/15 hover:bg-white/20 focus:bg-white focus:text-slate-900 placeholder:text-blue-100/80 focus:placeholder:text-slate-400 text-xs sm:text-sm text-white border border-white/25 focus:border-fuchsia-300 outline-none transition shadow-inner"
+            />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs pointer-events-none">🔍</span>
+            <button
+              type="button"
+              id="search-clear-btn"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold opacity-75 hover:opacity-100"
+              aria-label="Svuota ricerca"
+            >
+              ✕
+            </button>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -235,7 +256,7 @@
       </aside>
     </section>
 
-    <!-- Sezione Dinamica Filtrata dai Tasti in Alto (Mercato & Serie A / Video Highlights / Classifica Completa / Squadra) -->
+    <!-- Sezione Dinamica Filtrata dai Tasti in Alto o dalla Barra di Ricerca -->
     <section id="category-content-section" class="mb-8 hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2.5">
@@ -424,7 +445,7 @@
         videoId: 'lecce-inter',
         body: [
           'Carlos Augusto è tornato ad allenarsi in gruppo con l\'Inter.',
-          'Notizia inserita su segnalazione dell\'utente; incolla qui il testo completo dell\'articolo per integrare eventuali dettagli aggiuntivi.'
+          'Aggiornamento inserito su segnalazione dell\'utente in attesa di eventuali ulteriori dettagli dal comunicato ufficiale.'
         ]
       },
       {
@@ -801,7 +822,42 @@
 
     let activeCategory = 'Tutte';
     let activeTeam = null;
+    let searchQuery = '';
     let toastTimer = null;
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function matchScore(query, texts) {
+      const q = normalizeText(query).trim();
+      if (!q) return 0;
+      const cleanTexts = texts.map(t => normalizeText(t));
+      if (cleanTexts.some(t => t.startsWith(q))) return 3;
+      if (cleanTexts.some(t => t.split(/[\s\-–—•/(),.:'"]+/).some(word => word.startsWith(q)))) return 2;
+      if (cleanTexts.some(t => t.includes(q))) return 1;
+      return 0;
+    }
+
+    function handleSearch(val) {
+      searchQuery = val || '';
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery.trim());
+      renderCategorySection();
+      if (searchQuery.trim()) {
+        const target = document.getElementById('category-content-section');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      handleSearch('');
+    }
 
     function showToast(title, msg) {
       const toast = document.getElementById('notify-toast');
@@ -864,7 +920,7 @@
 
     function updateNavActive() {
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = !activeTeam && btn.dataset.nav === activeCategory;
+        const isActive = !activeTeam && !searchQuery.trim() && btn.dataset.nav === activeCategory;
         btn.className = isActive
           ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
           : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
@@ -879,12 +935,156 @@
       return '<span class="text-slate-300 text-[10px]">—</span>';
     }
 
+    function renderSearchResults(q) {
+      const titleEl = document.getElementById('category-section-title');
+      const countEl = document.getElementById('category-section-count');
+      const grid = document.getElementById('category-grid');
+
+      const teamMatches = STANDINGS_SERIE_A
+        .map(row => ({ ...row, _score: matchScore(q, [row.team]) }))
+        .filter(x => x._score > 0)
+        .sort((a, b) => b._score - a._score || a.pos - b.pos);
+
+      const articleMatches = ARTICLES
+        .map(a => ({ ...a, _score: matchScore(q, [a.team, a.category, a.title, a.summary]) }))
+        .filter(x => x._score > 0)
+        .sort((a, b) => b._score - a._score);
+
+      const flashMatches = FLASH_NEWS
+        .map(f => ({ ...f, _score: matchScore(q, [f.category, f.title, f.summary]) }))
+        .filter(x => x._score > 0)
+        .sort((a, b) => b._score - a._score);
+
+      const videoMatches = MATCHES
+        .map(m => ({ ...m, _score: matchScore(q, [m.home, m.away, m.channel, m.desc]) }))
+        .filter(x => x._score > 0)
+        .sort((a, b) => b._score - a._score);
+
+      const total = teamMatches.length + articleMatches.length + flashMatches.length + videoMatches.length;
+      titleEl.textContent = `Risultati per "${q.trim()}"`;
+      countEl.textContent = `${total} ${total === 1 ? 'riquadro' : 'riquadri'}`;
+      grid.className = 'space-y-6';
+
+      if (total === 0) {
+        grid.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center">
+            <p class="font-display font-bold text-slate-800">Nessun riquadro trovato per "${q.trim()}".</p>
+            <button type="button" onclick="clearSearch()" class="mt-3 px-4 py-2 rounded-xl bg-royal text-white text-xs font-bold">Svuota ricerca</button>
+          </div>
+        `;
+        return;
+      }
+
+      const blocks = [];
+
+      if (teamMatches.length > 0) {
+        blocks.push(`
+          <div>
+            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-2.5">Squadre &amp; Classifica (${teamMatches.length})</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              ${teamMatches.map(t => `
+                <button type="button" onclick="clearSearch(); setTeam('${t.team}');" class="text-left bg-white rounded-2xl border border-slate-200/80 shadow-sm card-glow p-3.5 transition">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
+                    <span>#${t.pos}</span>
+                    ${zoneBadge(t.zone)}
+                  </div>
+                  <p class="font-display font-extrabold text-sm text-slate-900 mt-1">${t.team}</p>
+                  <p class="text-xs font-bold text-royal mt-0.5">${t.pt} pt • ${t.g} G</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      if (articleMatches.length > 0) {
+        blocks.push(`
+          <div>
+            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-2.5">Articoli (${articleMatches.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${articleMatches.map(a => `
+                <article onclick="openArticleModal(${a.id})" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 shadow-sm card-glow transition p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-800">${a.category} • ${a.team}</span>
+                      <span class="text-[10px] font-bold text-slate-400 tabular-nums">${a.time}</span>
+                    </div>
+                    <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${a.title}</h4>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${a.summary}</p>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-royal">
+                    <span>Leggi notizia →</span>
+                    ${a.videoId ? `<span class="text-fuchsia-600">▶ Video</span>` : ''}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      if (videoMatches.length > 0) {
+        blocks.push(`
+          <div>
+            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-2.5">Video Highlights (${videoMatches.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${videoMatches.map(m => `
+                <article onclick="openVideoModal('${m.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
+                  <div class="brand-gradient p-4 text-white flex items-center justify-between">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-200">${m.channel} • ${m.date}</span>
+                      <h4 class="font-display font-extrabold text-base mt-0.5">${m.home} - ${m.away}</h4>
+                    </div>
+                    <span class="font-display font-extrabold text-lg px-2.5 py-1 rounded-lg bg-black/30">${m.score}</span>
+                  </div>
+                  <div class="p-4 flex flex-col justify-between flex-1">
+                    <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+                    <button type="button" class="mt-3 w-full py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
+                      ▶ Guarda Video
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      if (flashMatches.length > 0) {
+        blocks.push(`
+          <div>
+            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-2.5">Flash News (${flashMatches.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${flashMatches.map(f => `
+                <article onclick="openArticleModal(${f.articleId})" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 shadow-sm card-glow p-4 flex items-start gap-3 transition">
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-violet-100 text-violet-700 font-extrabold text-xs tabular-nums">${f.time}</span>
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-fuchsia-600">${f.category}</div>
+                    <h4 class="text-slate-900 font-extrabold text-sm leading-snug">${f.title}</h4>
+                    <p class="text-xs text-slate-600 mt-1">${f.summary}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = blocks.join('');
+    }
+
     function renderCategorySection() {
       const section = document.getElementById('category-content-section');
       const titleEl = document.getElementById('category-section-title');
       const countEl = document.getElementById('category-section-count');
       const grid = document.getElementById('category-grid');
       if (!section || !grid) return;
+
+      if (searchQuery.trim()) {
+        section.classList.remove('hidden');
+        renderSearchResults(searchQuery);
+        return;
+      }
 
       if (activeCategory === 'Tutte' && !activeTeam) {
         section.classList.add('hidden');
@@ -979,6 +1179,12 @@
     }
 
     function setCategory(cat) {
+      searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+
       activeCategory = cat;
       activeTeam = null;
       renderTeamBar();
