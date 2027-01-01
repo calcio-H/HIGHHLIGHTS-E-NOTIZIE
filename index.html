@@ -94,7 +94,7 @@
     <div class="max-w-7xl mx-auto px-4 py-3.5">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <!-- Logo in alto a sinistra + Titolo -->
-        <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <a href="#top" onclick="setCategory('Tutte')" class="flex items-center gap-3 group shrink-0">
           <div class="relative w-[52px] h-[52px] rounded-2xl bg-white p-1 shadow-lg ring-2 ring-fuchsia-400/60 overflow-hidden flex items-center justify-center">
             <img
               id="site-logo-img"
@@ -181,7 +181,7 @@
   <!-- Contenuto Principale -->
   <main class="max-w-7xl mx-auto px-4 py-6">
     <!-- Hero + Flash -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+    <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
       <!-- Primo Piano -->
       <article class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
         <div class="relative h-64 sm:h-80 brand-gradient p-6 flex flex-col justify-between overflow-hidden">
@@ -236,8 +236,25 @@
       </aside>
     </section>
 
+    <!-- Sezione Dinamica Filtrata dai Tasti in Alto (Calciomercato / Serie A / Highlights / Approfondimenti / Squadra) -->
+    <section id="category-content-section" class="mb-8 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-fuchsia-500"></span>
+          <h2 id="category-section-title" class="font-display font-extrabold text-lg sm:text-xl text-royalDeep uppercase tracking-wide">
+            Notizie
+          </h2>
+          <span id="category-section-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700"></span>
+        </div>
+        <button type="button" onclick="setCategory('Tutte')" class="text-xs font-bold text-royal hover:text-fuchsia-600 transition">
+          ← Torna alla Home
+        </button>
+      </div>
+      <div id="category-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
     <!-- Sezione Classifica + Calendario Completo 17ª -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="bottom-widgets" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <aside class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Classifica -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -449,7 +466,7 @@
       },
       {
         id: 22,
-        category: 'Calciomercato',
+        category: 'Serie A',
         team: 'Lazio',
         time: '13:10',
         title: 'Lazio, Gattuso blindato: "Voglio che rimangano tutti, il club me l\'ha promesso"',
@@ -462,7 +479,7 @@
       },
       {
         id: 21,
-        category: 'Calciomercato',
+        category: 'Approfondimenti',
         team: 'Roma',
         time: '12:57',
         title: 'Hull City, il tecnico Jakirović su Robinio Vaz: "Non sappiamo dove sia dal 19 dicembre"',
@@ -504,7 +521,7 @@
       },
       {
         id: 18,
-        category: 'Calciomercato',
+        category: 'Serie A',
         team: 'Roma',
         time: '12:25',
         title: 'Roma, dopo Malen imminente anche il rinnovo di Pierluigi Gollini fino al 2029',
@@ -517,7 +534,7 @@
       },
       {
         id: 15,
-        category: 'Calciomercato',
+        category: 'Approfondimenti',
         team: 'Milan',
         time: '18:47',
         title: 'Real Madrid, ufficiale l\'operazione per Endrick: stop di circa 4 mesi, frena il mercato del Milan',
@@ -531,7 +548,7 @@
       },
       {
         id: 16,
-        category: 'Calciomercato',
+        category: 'Approfondimenti',
         team: 'Juventus',
         time: '02:30',
         title: 'Juventus, pressing PSG su Kenan Yildiz: nessun accordo e muro bianconero a 120 milioni',
@@ -544,21 +561,8 @@
         ]
       },
       {
-        id: 17,
-        category: 'Calciomercato',
-        team: 'Parma',
-        time: '02:28',
-        title: 'Parma, spunta Joël Zwarts del CSKA Sofia per il reparto offensivo',
-        summary: 'Nuovo nome monitorato per il ruolo di centravanti nella sessione invernale.',
-        videoId: 'sassuolo-parma',
-        externalUrl: 'https://youtu.be/NNQCTeV5Qv4?si=31wWQt4b2JGG15ZL',
-        body: [
-          'Il Parma valuta profili per l\'attacco e tra le idee emerse figura Joël Zwarts, centravanti olandese in forza al CSKA Sofia.'
-        ]
-      },
-      {
         id: 12,
-        category: 'Calciomercato',
+        category: 'Approfondimenti',
         team: 'Juventus',
         time: '13:14',
         title: 'Gündoğan, l\'affare alla Modrić per Juventus e Napoli',
@@ -597,7 +601,7 @@
       },
       {
         id: 11,
-        category: 'Calciomercato',
+        category: 'Serie A',
         team: 'Napoli',
         time: '16:37',
         title: 'UFFICIALE: André è del Napoli, vestirà la maglia numero 49',
@@ -610,7 +614,7 @@
       },
       {
         id: 10,
-        category: 'Calciomercato',
+        category: 'Serie A',
         team: 'Roma',
         time: '13:30',
         title: 'Roma, intesa per il rinnovo di Donyell Malen: è incedibile',
@@ -832,23 +836,102 @@
       });
     }
 
+    function renderCategorySection() {
+      const section = document.getElementById('category-content-section');
+      const titleEl = document.getElementById('category-section-title');
+      const countEl = document.getElementById('category-section-count');
+      const grid = document.getElementById('category-grid');
+      if (!section || !grid) return;
+
+      // In Home senza filtri mostra Hero + Flash + Classifica/Calendario puliti
+      if (activeCategory === 'Tutte' && !activeTeam) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+
+      // Se è selezionata la voce "Video Highlights"
+      if (activeCategory === 'Highlights' && !activeTeam) {
+        titleEl.textContent = 'Video Highlights • 16ª Giornata';
+        countEl.textContent = `${MATCHES.length} video`;
+        grid.innerHTML = MATCHES.map(m => `
+          <article onclick="openVideoModal('${m.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
+            <div class="brand-gradient p-4 text-white flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-200">${m.channel} • ${m.date}</span>
+                <h3 class="font-display font-extrabold text-base mt-0.5">${m.home} - ${m.away}</h3>
+              </div>
+              <span class="font-display font-extrabold text-lg px-2.5 py-1 rounded-lg bg-black/30">${m.score}</span>
+            </div>
+            <div class="p-4 flex flex-col justify-between flex-1">
+              <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+              <button type="button" class="mt-3 w-full py-2 rounded-xl btn-video-gradient text-white text-xs font-bold shadow">
+                ▶ Guarda Video
+              </button>
+            </div>
+          </article>
+        `).join('');
+        return;
+      }
+
+      // Altrimenti filtra ARTICLES per categoria o squadra
+      const filtered = ARTICLES.filter(a => {
+        if (activeTeam) return a.team === activeTeam;
+        return a.category === activeCategory;
+      });
+
+      titleEl.textContent = activeTeam ? `Notizie ${activeTeam}` : activeCategory;
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'articolo' : 'articoli'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 p-8 text-center">
+            <p class="font-display font-bold text-slate-800">Nessun articolo trovato per questa selezione.</p>
+            <button type="button" onclick="setCategory('Tutte')" class="mt-3 px-4 py-2 rounded-xl bg-royal text-white text-xs font-bold">Torna alla Home</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article onclick="openArticleModal(${a.id})" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 shadow-sm card-glow transition p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-800">${a.category} • ${a.team}</span>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums">${a.time}</span>
+            </div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${a.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${a.summary}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-royal">
+            <span>Leggi notizia →</span>
+            ${a.videoId ? `<span class="text-fuchsia-600">▶ Video</span>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
     function setCategory(cat) {
       activeCategory = cat;
       activeTeam = null;
       renderTeamBar();
       updateNavActive();
-      if (cat === 'Highlights') {
-        openVideoModal('frosinone-lazio');
-      }
+      renderCategorySection();
+      const target = cat === 'Tutte'
+        ? document.getElementById('top')
+        : document.getElementById('category-content-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function setTeam(team) {
       activeTeam = activeTeam === team ? null : team;
       renderTeamBar();
       updateNavActive();
-      const match = MATCHES.find(m => m.home === team || m.away === team);
-      if (match && activeTeam) {
-        openVideoModal(match.id);
+      renderCategorySection();
+      if (activeTeam) {
+        const target = document.getElementById('category-content-section');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -1028,6 +1111,7 @@
     syncNotifyButton();
     renderTeamBar();
     updateNavActive();
+    renderCategorySection();
     renderResultsTicker();
     renderFlashNews();
     renderStandings();
