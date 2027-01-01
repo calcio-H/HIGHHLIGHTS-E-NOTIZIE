@@ -583,6 +583,17 @@
       },
     ];
 
+    const FLASH_NEWS = ARTICLES
+      .slice(0, 8)
+      .map(article => ({
+        time: article.time,
+        category: article.category,
+        title: article.title,
+        summary: article.summary,
+        articleId: article.id,
+        bgClass: ''
+      }));
+
     const STANDINGS_SERIE_A = [
       { pos: 1, team: 'Lazio', g: 16, v: 13, n: 3, p: 0, pt: 42, gf: 40, gs: 15, dr: '+25', zone: 'UCL' },
       { pos: 2, team: 'Inter', g: 16, v: 11, n: 4, p: 1, pt: 37, gf: 48, gs: 25, dr: '+23', zone: 'UCL' },
