@@ -196,16 +196,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
               Mercato Invernale • Live
             </span>
-            <button type="button" onclick="openVideoModal('milan-como')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button type="button" onclick="openVideoModal('atalanta-napoli')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>▶</span> Guarda Highlights
             </button>
           </div>
           <div class="relative z-10">
-            <h2 onclick="openArticleModal(21)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
-              Giallo Robinio Vaz all'Hull City, Zwarts al Parma e Gattuso blinda la Lazio
+            <h2 onclick="openArticleModal(24)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              De Bruyne verso il PSV (4M + bonus), Parma su Zanotti e Amorim carica il Milan
             </h2>
             <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
-              Aggiornamenti del 1° gennaio 2027: rientro verso la Roma per Vaz, Lukaku sogna l'Italia e Roma su Garnacho.
+              Aggiornamenti del 1° gennaio 2027: doppio colpo emiliano con Zwarts e Zanotti, giallo Robinio Vaz e Roma su Garnacho.
             </p>
           </div>
         </div>
@@ -216,11 +216,11 @@
             <span>Aggiornato 1 gen 2027</span>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openArticleModal(21)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+            <button type="button" onclick="openArticleModal(24)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
               Leggi l'articolo
             </button>
-            <button type="button" onclick="openVideoModal('roma-juventus')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
-              ▶ Video Roma-Juventus
+            <button type="button" onclick="openVideoModal('sassuolo-parma')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Sassuolo-Parma
             </button>
           </div>
         </div>
@@ -396,41 +396,55 @@
 
     const ARTICLES = [
       {
-        time: '14:15',
-        category: 'CALCIOMERCATO',
-        title: 'Parma, definito l\'arrivo di Mattia Zanotti dal Lugano per ~3M più bonus',
-        summary: 'Secondo colpo emiliano dopo Zwarts per rinforzare le corsie.',
-        bgClass: 'bg-white',
-        articleId: 26
-      },
-      {
-        time: '14:11',
-        category: 'SERIE A',
-        title: 'Milan, Amorim: "Serve vincere un titolo quest\'anno, il massimo è lo Scudetto"',
-        summary: 'Messaggio chiaro per il 2027 in vista della gara col Monza.',
-        bgClass: 'bg-violet-50/70',
-        articleId: 25
-      },
-      {
-        time: '14:09',
-        category: 'CALCIOMERCATO',
-        title: 'De Bruyne-PSV: rilancio a 4 milioni più bonus, lavori in corso col Napoli',
-        summary: 'Olandesi in pressing per chiudere subito l\'operazione.',
-        bgClass: 'bg-white',
-        articleId: 24
-      },
-      {
-        id: 21,
+        id: 26,
         category: 'Calciomercato',
-        team: 'Roma',
-        time: '12:57',
-        title: 'Hull City, il tecnico Jakirović su Robinio Vaz: "Non sappiamo dove sia dal 19 dicembre"',
-        summary: 'L\'attaccante è fuori dai piani del club inglese e dovrà rientrare alla Roma, che cerca una nuova sistemazione.',
-        videoId: 'roma-juventus',
-        externalUrl: 'https://youtu.be/dpgvLIIyZHU',
+        team: 'Parma',
+        time: '14:15',
+        title: 'Parma, colpo a sorpresa: definito l\'arrivo di Mattia Zanotti dal Lugano',
+        summary: 'Operazione da circa 3 milioni di euro più bonus per il terzino, dopo il nome di Zwarts per l\'attacco.',
+        videoId: 'sassuolo-parma',
         body: [
-          'Caso aperto in Inghilterra per Robinio Vaz: l\'allenatore dell\'Hull City Jakirović ha ammesso di non avere notizie del giocatore dal 19 dicembre.',
-          'La società inglese ha deciso da giorni di chiudere il percorso e l\'attaccante dovrà tornare alla Roma, chiamata a valutare una soluzione alternativa sul mercato.'
+          'Il Parma raddoppia sul mercato invernale: dopo Joël Zwarts per il reparto offensivo, il club emiliano ha definito l\'arrivo di Mattia Zanotti dal Lugano.',
+          'L\'operazione è impostata su una base di circa 3 milioni di euro più bonus.'
+        ]
+      },
+      {
+        id: 25,
+        category: 'Serie A',
+        team: 'Milan',
+        time: '14:11',
+        title: 'Milan, Amorim alza l\'asticella: "Dobbiamo vincere un titolo, il massimo sarebbe lo Scudetto"',
+        summary: 'Alla vigilia della sfida con il Monza, l\'allenatore rossonero chiede maggiore aggressività per il 2027.',
+        videoId: 'milan-como',
+        body: [
+          'Ruben Amorim fissa l\'obiettivo del Milan per la seconda parte della stagione: "Dobbiamo essere più aggressivi e capire che serve vincere un titolo".',
+          'In vista della trasferta contro il Monza, il tecnico ha indicato lo Scudetto come traguardo massimo, senza trascurare Coppa Italia ed Europa League.'
+        ]
+      },
+      {
+        id: 24,
+        category: 'Calciomercato',
+        team: 'Napoli',
+        time: '14:09',
+        title: 'De Bruyne verso il PSV Eindhoven: offerta da 4 milioni più bonus sul piatto',
+        summary: 'Il club olandese spinge per chiudere in fretta con il Napoli (pacchetto valutato fino a 5 milioni complessivi).',
+        videoId: 'atalanta-napoli',
+        body: [
+          'Trattativa calda sull\'asse Napoli-Eindhoven per Kevin De Bruyne: il PSV ha rilanciato per provare a chiudere subito l\'operazione.',
+          'Sul tavolo un pacchetto intorno ai 4 milioni di euro di parte fissa più bonus (fino a 5 milioni complessivi), con il giocatore aperto alla destinazione e la decisione finale rimessa al club azzurro.'
+        ]
+      },
+      {
+        id: 23,
+        category: 'Calciomercato',
+        team: 'Parma',
+        time: '13:20',
+        title: 'Colpo Parma a sorpresa: preso Joël Zwarts dal CSKA Sofia, visite nel weekend',
+        summary: 'Confermata l\'operazione per l\'attaccante olandese, atteso in Italia per i test medici.',
+        videoId: 'sassuolo-parma',
+        body: [
+          'Il Parma chiude a sorpresa per l\'attacco: è fatta per Joël Zwarts, centravanti olandese in arrivo dal CSKA Sofia.',
+          'Le visite mediche sono in programma nel weekend prima della firma.'
         ]
       },
       {
@@ -447,16 +461,17 @@
         ]
       },
       {
-        id: 23,
+        id: 21,
         category: 'Calciomercato',
-        team: 'Parma',
-        time: '13:20',
-        title: 'Colpo Parma a sorpresa: preso Joël Zwarts dal CSKA Sofia, visite nel weekend',
-        summary: 'Confermata l\'operazione per l\'attaccante olandese, atteso in Italia per i test medici.',
-        videoId: 'sassuolo-parma',
+        team: 'Roma',
+        time: '12:57',
+        title: 'Hull City, il tecnico Jakirović su Robinio Vaz: "Non sappiamo dove sia dal 19 dicembre"',
+        summary: 'L\'attaccante è fuori dai piani del club inglese e dovrà rientrare alla Roma, che cerca una nuova sistemazione.',
+        videoId: 'roma-juventus',
+        externalUrl: 'https://youtu.be/dpgvLIIyZHU',
         body: [
-          'Il Parma chiude a sorpresa per l\'attacco: è fatta per Joël Zwarts, centravanti olandese in arrivo dal CSKA Sofia.',
-          'Le visite mediche sono in programma nel weekend prima della firma.'
+          'Caso aperto in Inghilterra per Robinio Vaz: l\'allenatore dell\'Hull City Jakirović ha ammesso di non avere notizie del giocatore dal 19 dicembre.',
+          'La società inglese ha deciso da giorni di chiudere il percorso e l\'attaccante dovrà tornare alla Roma, chiamata a valutare una soluzione alternativa sul mercato.'
         ]
       },
       {
@@ -624,11 +639,35 @@
 
     const FLASH_NEWS = [
       {
+        time: '14:15',
+        category: 'CALCIOMERCATO',
+        title: 'Parma, definito l\'arrivo di Mattia Zanotti dal Lugano per ~3M più bonus',
+        summary: 'Secondo colpo emiliano dopo Zwarts per rinforzare le corsie.',
+        bgClass: 'bg-white',
+        articleId: 26
+      },
+      {
+        time: '14:11',
+        category: 'SERIE A',
+        title: 'Milan, Amorim: "Serve vincere un titolo quest\'anno, il massimo è lo Scudetto"',
+        summary: 'Messaggio chiaro per il 2027 in vista della gara col Monza.',
+        bgClass: 'bg-violet-50/70',
+        articleId: 25
+      },
+      {
+        time: '14:09',
+        category: 'CALCIOMERCATO',
+        title: 'De Bruyne-PSV: rilancio a 4 milioni più bonus, lavori in corso col Napoli',
+        summary: 'Olandesi in pressing per chiudere subito l\'operazione.',
+        bgClass: 'bg-white',
+        articleId: 24
+      },
+      {
         time: '13:20',
         category: 'CALCIOMERCATO',
         title: 'Parma, colpo a sorpresa: preso Joël Zwarts dal CSKA Sofia, visite nel weekend',
         summary: 'Confermato l\'arrivo dell\'attaccante olandese per il reparto offensivo.',
-        bgClass: 'bg-white',
+        bgClass: 'bg-violet-50/70',
         articleId: 23
       },
       {
@@ -636,7 +675,7 @@
         category: 'SERIE A',
         title: 'Lazio, Gattuso: "Voglio che rimangano tutti, il club me l\'ha promesso"',
         summary: 'Priorità agli equilibri; eventuali innesti solo giovani in caso di uscite.',
-        bgClass: 'bg-violet-50/70',
+        bgClass: 'bg-white',
         articleId: 22
       },
       {
@@ -644,7 +683,7 @@
         category: 'CALCIOMERCATO',
         title: 'Hull City, Jakirović su Robinio Vaz: "Sparito dal 19 dicembre", rientro alla Roma',
         summary: 'Fuori dai piani in Inghilterra; i giallorossi valuteranno una nuova strada.',
-        bgClass: 'bg-white',
+        bgClass: 'bg-violet-50/70',
         articleId: 21
       },
       {
@@ -652,7 +691,7 @@
         category: 'CALCIOMERCATO',
         title: 'Lukaku, nessun accordo col Celta Vigo: sogna il ritorno in Italia',
         summary: 'Zahavi smentisce l\'intesa; BigRom lascia il Fenerbahçe (812\' e 2 gol) e valuta proposte.',
-        bgClass: 'bg-violet-50/70',
+        bgClass: 'bg-white',
         articleId: 19
       },
       {
@@ -660,7 +699,7 @@
         category: 'CALCIOMERCATO',
         title: 'Roma, nuovi contatti per Garnacho: il Chelsea apre al prestito',
         summary: 'L\'Aston Villa lo libera; i giallorossi accelerano per l\'esterno argentino.',
-        bgClass: 'bg-white',
+        bgClass: 'bg-violet-50/70',
         articleId: 20
       },
       {
@@ -668,7 +707,7 @@
         category: 'CALCIOMERCATO',
         title: 'Roma, dopo Malen imminente anche il rinnovo di Gollini fino al 2029',
         summary: 'Intesa in via di definizione per il prolungamento del portiere fino a giugno 2029.',
-        bgClass: 'bg-violet-50/70',
+        bgClass: 'bg-white',
         articleId: 18
       },
       {
@@ -676,7 +715,7 @@
         category: 'INFORTUNI',
         title: 'Real Madrid, ufficiale: Endrick si opera al piede, out circa 4 mesi',
         summary: 'Frattura al metatarso sinistro: salta l\'ipotesi mercato legata al Milan.',
-        bgClass: 'bg-white',
+        bgClass: 'bg-violet-50/70',
         articleId: 15
       },
       {
@@ -684,7 +723,7 @@
         category: 'CALCIOMERCATO',
         title: 'Yildiz-PSG: contatti vivi ma nessun accordo, la Juve resta sui 120M',
         summary: 'Manca ancora una proposta scritta convincente per i bianconeri.',
-        bgClass: 'bg-violet-50/70',
+        bgClass: 'bg-white',
         articleId: 16
       },
       {
@@ -692,7 +731,7 @@
         category: 'UFFICIALE',
         title: 'UFFICIALE: André è del Napoli! Vestirà la maglia numero 49',
         summary: 'Operazione confermata dal club azzurro: nuovo rinforzo per la rosa.',
-        bgClass: 'bg-white',
+        bgClass: 'bg-violet-50/70',
         articleId: 11
       }
     ];
