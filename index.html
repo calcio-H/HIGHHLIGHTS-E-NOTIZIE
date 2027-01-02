@@ -61,18 +61,25 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .nav-scroll-fade {
+    .nav-scroll-wrap {
       position: relative;
     }
-    .nav-scroll-fade::after {
-      content: '';
+    .nav-fade-right {
       position: absolute;
       top: 0;
       right: 0;
       bottom: 0;
-      width: 48px;
+      width: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0) 0%, rgba(124, 58, 237, 0.88) 45%, rgba(217, 70, 239, 0.96) 100%);
+      transition: opacity 0.2s ease;
+    }
+    .nav-fade-right.is-hidden {
+      opacity: 0;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(124, 58, 237, 0) 0%, rgba(124, 58, 237, 0.92) 100%);
     }
     .card-glow:hover {
       box-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(29, 78, 216, 0.16);
@@ -183,15 +190,17 @@
       </div>
 
       <!-- Menu Navigazione -->
-      <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-1.5 nav-scroll-fade">
-        <nav id="main-nav" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pr-10 text-sm font-medium">
-          <button type="button" onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
-          <button type="button" onclick="setCategory('MercatoSerieA')" data-nav="MercatoSerieA" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Mercato &amp; Serie A</button>
-          <button type="button" onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
-          <button type="button" onclick="setCategory('Classifica')" data-nav="Classifica" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Classifica</button>
-          <button type="button" onclick="setCategory('Formazioni')" data-nav="Formazioni" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Formazioni</button>
+      <div class="mt-3 pt-2.5 border-t border-white/15 nav-scroll-wrap">
+        <nav id="main-nav" onscroll="updateNavFade()" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-16 text-xs sm:text-sm font-medium">
+          <button type="button" onclick="setCategory('Tutte')" data-nav="Tutte" class="nav-btn px-3 py-1.5 rounded-full bg-white text-royalDeep font-semibold shrink-0 transition">Home</button>
+          <button type="button" onclick="setCategory('MercatoSerieA')" data-nav="MercatoSerieA" class="nav-btn px-3 py-1.5 rounded-full hover:bg-white/15 text-white/90 shrink-0 transition">Mercato &amp; Serie A</button>
+          <button type="button" onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3 py-1.5 rounded-full hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
+          <button type="button" onclick="setCategory('Classifica')" data-nav="Classifica" class="nav-btn px-3 py-1.5 rounded-full hover:bg-white/15 text-white/90 shrink-0 transition">Classifica</button>
+          <button type="button" onclick="setCategory('Formazioni')" data-nav="Formazioni" class="nav-btn px-3 py-1.5 rounded-full hover:bg-white/15 text-white/90 shrink-0 transition">Formazioni</button>
         </nav>
-        <button type="button" onclick="scrollNavRight()" aria-label="Scorri menu a destra" class="relative z-10 shrink-0 w-8 h-8 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold flex items-center justify-center transition">→</button>
+        <button type="button" id="nav-more-btn" onclick="scrollNavRight()" class="nav-fade-right text-white text-xs font-bold tracking-wide">
+          <span class="px-2 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 shadow-sm">›</span>
+        </button>
       </div>
     </div>
   </header>
@@ -831,20 +840,23 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = !activeTeam && !searchQuery.trim() && btn.dataset.nav === activeCategory;
         btn.className = isActive
-          ? 'nav-btn px-3.5 py-1.5 rounded-lg bg-white text-royalDeep font-semibold shrink-0 transition'
-          : 'nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition';
+          ? 'nav-btn px-3 py-1.5 rounded-full bg-white text-royalDeep font-semibold shrink-0 transition'
+          : 'nav-btn px-3 py-1.5 rounded-full hover:bg-white/15 text-white/90 shrink-0 transition';
       });
     }
 
     function scrollNavRight() {
       const nav = document.getElementById('main-nav');
       if (!nav) return;
-      const maxScroll = nav.scrollWidth - nav.clientWidth;
-      if (nav.scrollLeft >= maxScroll - 8) {
-        nav.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        nav.scrollBy({ left: 160, behavior: 'smooth' });
-      }
+      nav.scrollBy({ left: 170, behavior: 'smooth' });
+    }
+
+    function updateNavFade() {
+      const nav = document.getElementById('main-nav');
+      const btn = document.getElementById('nav-more-btn');
+      if (!nav || !btn) return;
+      const atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 10;
+      btn.classList.toggle('is-hidden', atEnd || nav.scrollWidth <= nav.clientWidth + 4);
     }
 
     function zoneBadge(zone) {
@@ -1357,6 +1369,8 @@
     renderFlashNews();
     renderStandingsTop8();
     renderFullRound17();
+    updateNavFade();
+    window.addEventListener('resize', updateNavFade);
   </script>
 </body>
 </html>
