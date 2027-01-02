@@ -670,22 +670,48 @@
       { match: 'Bologna - Juventus', slot: 'Dom 3 gen • 20:45' }
     ];
 
-    const LINEUPS = FULL_ROUND_17.map(item => {
-      const names = item.match.split(' - ');
-      return {
-        match: item.match,
-        slot: item.slot,
-        teams: names.map(name => ({
-          name,
-          abbr: name.substring(0, 3).toUpperCase(),
-          primary: '#1D4ED8',
-          secondary: '#7C3AED',
-          formation: 'Da comunicare',
-          xi: 'Formazione ufficiale non ancora disponibile.',
-          coach: 'Da comunicare'
-        }))
-      };
-    });
+    const LINEUPS = [
+      {
+        match: 'Cagliari - Genoa',
+        slot: 'Sab 2 gen • 12:30',
+        teams: [
+          {
+            name: 'Cagliari',
+            formation: '3-5-2',
+            coach: 'Pisacane',
+            xi: 'Caprile; Zé Pedro, Deiola, Rodriguez; Grandu, Adopo, Winks, Romano, Obert; Maldini, Mendy.',
+            primary: '#002350',
+            secondary: '#B5121B',
+            abbr: 'CAG'
+          },
+          {
+            name: 'Genoa',
+            formation: '3-5-2',
+            coach: 'De Rossi',
+            xi: 'Bijlow; Marcandalli, Ostigard, Vasquez; Ehizibue, Frendrup, Sow, Traorè, Ellertsson; Lucca, Osmajic.',
+            primary: '#0A2240',
+            secondary: '#C8102E',
+            abbr: 'GEN'
+          }
+        ]
+      },
+      ...FULL_ROUND_17.filter(item => item.match !== 'Cagliari - Genoa').map(item => {
+        const names = item.match.split(' - ');
+        return {
+          match: item.match,
+          slot: item.slot,
+          teams: names.map(name => ({
+            name,
+            abbr: name.substring(0, 3).toUpperCase(),
+            primary: '#1D4ED8',
+            secondary: '#7C3AED',
+            formation: 'Da comunicare',
+            xi: 'Formazione ufficiale non ancora disponibile.',
+            coach: 'Da comunicare'
+          }))
+        };
+      })
+    ];
 
     let activeCategory = 'Tutte';
     let activeTeam = null;
