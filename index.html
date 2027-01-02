@@ -175,6 +175,7 @@
         <button type="button" onclick="setCategory('MercatoSerieA')" data-nav="MercatoSerieA" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Mercato &amp; Serie A</button>
         <button type="button" onclick="setCategory('Highlights')" data-nav="Highlights" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Video Highlights</button>
         <button type="button" onclick="setCategory('Classifica')" data-nav="Classifica" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Classifica</button>
+        <button type="button" onclick="setCategory('Formazioni')" data-nav="Formazioni" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90 shrink-0 transition">Formazioni</button>
       </nav>
     </div>
   </header>
@@ -669,6 +670,23 @@
       { match: 'Bologna - Juventus', slot: 'Dom 3 gen • 20:45' }
     ];
 
+    const LINEUPS = FULL_ROUND_17.map(item => {
+      const names = item.match.split(' - ');
+      return {
+        match: item.match,
+        slot: item.slot,
+        teams: names.map(name => ({
+          name,
+          abbr: name.substring(0, 3).toUpperCase(),
+          primary: '#1D4ED8',
+          secondary: '#7C3AED',
+          formation: 'Da comunicare',
+          xi: 'Formazione ufficiale non ancora disponibile.',
+          coach: 'Da comunicare'
+        }))
+      };
+    });
+
     let activeCategory = 'Tutte';
     let activeTeam = null;
     let searchQuery = '';
@@ -782,6 +800,15 @@
       if (zone === 'UECL') return '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">UECL</span>';
       if (zone === 'RET') return '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">B</span>';
       return '<span class="text-slate-300 text-[10px]">—</span>';
+    }
+
+    function teamCrestSvg(primary, secondary, abbr) {
+      return `
+        <div class="shrink-0 w-12 h-12 rounded-full border-2 border-white shadow ring-1 ring-slate-200 flex items-center justify-center text-white font-display font-extrabold text-xs"
+          style="background: linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)">
+          ${abbr}
+        </div>
+      `;
     }
 
     function renderArticleCard(article, headingTag) {
@@ -995,6 +1022,36 @@
             </tbody>
           </table>
         `;
+        return;
+      }
+
+      if (activeCategory === 'Formazioni' && !activeTeam) {
+        titleEl.textContent = 'Formazioni Ufficiali • 17ª Giornata';
+        countEl.textContent = `${LINEUPS.length} ${LINEUPS.length === 1 ? 'partita' : 'partite'}`;
+        grid.className = 'grid grid-cols-1 gap-4';
+        grid.innerHTML = LINEUPS.map(item => `
+          <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+              <span class="font-display font-extrabold text-base text-royalDeep">${item.match}</span>
+              <span class="text-[11px] font-bold text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full">${item.slot}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${item.teams.map(t => `
+                <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 flex items-start gap-3">
+                  ${teamCrestSvg(t.primary, t.secondary, t.abbr)}
+                  <div class="min-w-0 text-xs sm:text-sm leading-relaxed">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="font-display font-extrabold text-sm sm:text-base text-slate-900">${t.name}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-bold text-[10px]">${t.formation}</span>
+                    </div>
+                    <p class="text-slate-700">${t.xi}</p>
+                    <p class="text-slate-500 font-semibold mt-1">All. ${t.coach}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `).join('');
         return;
       }
 
